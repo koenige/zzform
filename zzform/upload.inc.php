@@ -1605,9 +1605,55 @@ function zz_upload_merge_options($image, $my_tab, $rec = 0) {
 			$options[$option_value] = [];
 		}
 		// overwrite values in script with selected option
-		$image = array_merge($image, $options[$option_value]); 
+		if (!empty($options[$option_value]) AND is_array($options[$option_value]))
+			$image = zz_upload_merge_image_options($image, $options[$option_value]);
 	}
 	return $image;
+}
+
+/**
+ * map zzform_image[…] onto the image definition
+ *
+ * Top-level action, width and height are deprecated and are not assigned.
+ * Other option keys are still merged.
+ *
+ * @param array $image
+ * @param array $options
+ * @return array
+ */
+function zz_upload_merge_image_options($image, $options) {
+	$options = zz_upload_merge_image_options_deprecated($options);
+	$mapped = [];
+	if (!empty($options['zzform_image']) AND is_array($options['zzform_image'])) {
+		$mapped = $options['zzform_image'];
+		unset($options['zzform_image']);
+	}
+	if ($options)
+		$image = array_merge($image, $options);
+	foreach ($mapped as $key => $value)
+		$image[$key] = $value;
+	return $image;
+}
+
+/**
+ * drop deprecated top-level image option keys without assigning them
+ *
+ * @param array $options
+ * @return array
+ */
+function zz_upload_merge_image_options_deprecated($options) {
+	static $noted = [];
+	foreach (['action', 'width', 'height'] as $key) {
+		if (!array_key_exists($key, $options)) continue;
+		unset($options[$key]);
+		if (!empty($noted[$key])) continue;
+		$noted[$key] = true;
+		wrap_error(sprintf(
+			'Image option `%s` is deprecated, use `zzform_image[%s]`',
+			$key, $key
+		), E_USER_DEPRECATED);
+	}
+	return $options;
 }
 
 /*
