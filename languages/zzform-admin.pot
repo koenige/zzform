@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-11-30 23:28+0000\n"
+"POT-Creation-Date: 2026-12-06 00:43+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -601,170 +601,166 @@ msgid "Min no. of detail records to add in a record form"
 msgstr ""
 
 #: configuration/settings.cfg:409
-msgid "List of table name aliases used for better readability if a table name is displayed, e. g. if a record cannot be deleted because of database constraints"
-msgstr ""
-
-#: configuration/settings.cfg:413
 msgid "Packagecss is not used, therefore include zzform.css via zzform"
 msgstr ""
 
-#: configuration/settings.cfg:417
+#: configuration/settings.cfg:413
 msgid "Default value for rating fields, if `max` is not set"
 msgstr ""
 
-#: configuration/settings.cfg:422
+#: configuration/settings.cfg:418
 msgid "Symbol used for rating fields"
 msgstr ""
 
-#: configuration/settings.cfg:426
+#: configuration/settings.cfg:422
 msgid "Text that is displayed on link back to referring page"
 msgstr ""
 
-#: configuration/settings.cfg:431
+#: configuration/settings.cfg:427
 msgid "If more content than that inside #zzform should be replaced, use this DIV element with this ID instead."
 msgstr ""
 
-#: configuration/settings.cfg:435
+#: configuration/settings.cfg:431
 msgid "zzform field overrides on reverse-relation side; merged into zzform when context_if[context][reverse_relation]=1"
 msgstr ""
 
-#: configuration/settings.cfg:439
+#: configuration/settings.cfg:435
 msgid "List with mappings of table to query strings with placeholder for results of query for editing revisions"
 msgstr ""
 
-#: configuration/settings.cfg:443
+#: configuration/settings.cfg:439
 msgid "List with mappings of table to query for editing revisions"
 msgstr ""
 
-#: configuration/settings.cfg:447
+#: configuration/settings.cfg:443
 msgid "List with mappings of table to URL for editing revisions"
 msgstr ""
 
-#: configuration/settings.cfg:451
+#: configuration/settings.cfg:447
 msgid "Allow to search, where to show search form"
 msgstr ""
 
-#: configuration/settings.cfg:459
+#: configuration/settings.cfg:455
 msgid "Always show a search form, even if there are no records"
 msgstr ""
 
-#: configuration/settings.cfg:463
+#: configuration/settings.cfg:459
 msgid "Secret key to protect public `zzhash`-hashes"
 msgstr ""
 
-#: configuration/settings.cfg:469
+#: configuration/settings.cfg:465
 msgid "Show list of records below record that is edited/deleted/added"
 msgstr ""
 
-#: configuration/settings.cfg:474
+#: configuration/settings.cfg:470
 msgid "Max no. of records where `deletable` query is used directly, otherwise a temporary table will be created"
 msgstr ""
 
-#: configuration/settings.cfg:479
+#: configuration/settings.cfg:475
 msgid "Separator between parts of page title"
 msgstr ""
 
-#: configuration/settings.cfg:483
+#: configuration/settings.cfg:479
 msgid "Create thumbnails in zzform as background process?"
 msgstr ""
 
-#: configuration/settings.cfg:488
+#: configuration/settings.cfg:484
 msgid "If it is not allowed to check the standard directories for binary executables, enter the path to the directory"
 msgstr ""
 
-#: configuration/settings.cfg:493
+#: configuration/settings.cfg:489
 msgid "Paths on server to upload binaries (e. g. imagemagick)"
 msgstr ""
 
-#: configuration/settings.cfg:504
+#: configuration/settings.cfg:500
 msgid "Paths for each individual binary used in upload"
 msgstr ""
 
-#: configuration/settings.cfg:509
+#: configuration/settings.cfg:505
 msgid "Use the system's PATH environment variable instead of checking specific paths; needed when open_basedir restrictions prevent direct path access"
 msgstr ""
 
-#: configuration/settings.cfg:514
+#: configuration/settings.cfg:510
 msgid "Option per binary to get verbose version information"
 msgstr ""
 
-#: configuration/settings.cfg:523
+#: configuration/settings.cfg:519
 msgid "In case there are problems renaming files from one mount to another, activate to copy file and then delete old file"
 msgstr ""
 
-#: configuration/settings.cfg:527
+#: configuration/settings.cfg:523
 msgid "Options to use always with all ImageMagick’s convert calls, e. g. for using a different temporary folder"
 msgstr ""
 
-#: configuration/settings.cfg:530
+#: configuration/settings.cfg:526
 msgid "Options to use with all ImageMagick’s convert calls, only if no custom options per filetype are defined"
 msgstr ""
 
-#: configuration/settings.cfg:534
+#: configuration/settings.cfg:530
 msgid "Log system() upload commands for debugging"
 msgstr ""
 
-#: configuration/settings.cfg:538
+#: configuration/settings.cfg:534
 msgid "Maximum file size in bytes that can be uploaded"
 msgstr ""
 
-#: configuration/settings.cfg:542
+#: configuration/settings.cfg:538
 msgid "Unwanted mimetypes and their replacements"
 msgstr ""
 
-#: configuration/settings.cfg:549
+#: configuration/settings.cfg:545
 msgid "Paths which indicate that a file is on a mounted file system; instead of rename, copy/unlink is used"
 msgstr ""
 
-#: configuration/settings.cfg:556
+#: configuration/settings.cfg:552
 msgid "Use `exiftool` to get information about file"
 msgstr ""
 
-#: configuration/settings.cfg:560
+#: configuration/settings.cfg:556
 msgid "Use `file` to get information about file"
 msgstr ""
 
-#: configuration/settings.cfg:565
+#: configuration/settings.cfg:561
 msgid "Use `ghostscript` to get information about file"
 msgstr ""
 
-#: configuration/settings.cfg:570
+#: configuration/settings.cfg:566
 msgid "Use `identify` to get information about file"
 msgstr ""
 
-#: configuration/settings.cfg:575
+#: configuration/settings.cfg:571
 msgid "Use `pdfinfo` to get information about file"
 msgstr ""
 
-#: configuration/settings.cfg:579
+#: configuration/settings.cfg:575
 msgid "Maximum size in bytes of a plain-text unknown upload that is put in the error log instead of being saved (0: always save)"
 msgstr ""
 
-#: configuration/settings.cfg:584
+#: configuration/settings.cfg:580
 msgid "Use Upndown WYSYWIG Editor for Markdown"
 msgstr ""
 
-#: configuration/settings.cfg:588
+#: configuration/settings.cfg:584
 msgid "Keep query string for internal zzform URL, e. g. if a form is used to set a password integrated in another page that is only identified by an existing query string"
 msgstr ""
 
-#: configuration/settings.cfg:592
+#: configuration/settings.cfg:588
 msgid "Extensions for images that the browser can display natively"
 msgstr ""
 
-#: configuration/settings.cfg:600
+#: configuration/settings.cfg:596
 msgid "Use Pagedown Editor (old: WMD) for Markdown"
 msgstr ""
 
-#: configuration/settings.cfg:605
+#: configuration/settings.cfg:601
 msgid "Possible language(s) for Pagedown Editor for Markdown"
 msgstr ""
 
-#: configuration/settings.cfg:612
+#: configuration/settings.cfg:608
 msgid "'maximum characters, longer words are split with zero width in list view'"
 msgstr ""
 
-#: configuration/settings.cfg:617
+#: configuration/settings.cfg:613
 msgid "Use XHR for select fields; needs vxJS library"
 msgstr ""
 
@@ -3527,11 +3523,7 @@ msgstr ""
 msgid "First key of subtitle query needs to be numeric to be translated: %s"
 msgstr ""
 
-#: zzform/output.inc.php:681
-msgid "Table prefix is incorrect somehow: %s"
-msgstr ""
-
-#: zzform/output.inc.php:778
+#: zzform/output.inc.php:797
 msgid "Preformat function %s does not exist."
 msgstr ""
 

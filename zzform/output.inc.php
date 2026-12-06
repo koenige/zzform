@@ -662,32 +662,51 @@ function zz_output_backlink() {
 }
 
 /**
- * Formats names of tables, first letter uppercase, replaces _ against /
+ * Display name for a table
+ *
+ * Uses the title from zzbrick_tables/index.json when that title is a plain
+ * label. Otherwise the first letter of each part is uppercase and _ is
+ * replaced with /.
  *
  * @param string $table name of table
  * @return string formatted table name
  */
 function zz_nice_tablenames($table) {
-	// get it from config
-	if ($table_name = wrap_setting('zzform_nice_tablename['.$table.']'))
-		return wrap_text($table_name, ['source' => wrap_static('zzform', 'script_path')]);
+	if (wrap_setting('db_prefix') AND str_starts_with(strtolower($table), strtolower(wrap_setting('db_prefix'))))
+		$table = substr($table, strlen(wrap_setting('db_prefix')));
 
-	// or format it here
-	if (wrap_setting('db_prefix')) { // makes the response look nicer
-		if (strtolower(substr($table, 0, strlen(wrap_setting('db_prefix')))) === strtolower(wrap_setting('db_prefix')))
-			$table = substr($table, strlen(wrap_setting('db_prefix')));
-		else {
-			zz_error_log([
-				'_msg_dev' => 'Table prefix is incorrect somehow: %s',
-				'_msg_dev_values' => [substr($table, 0, strlen(wrap_setting('db_prefix')))]
-			]);
-		}
-	}
-	
+	$titles = zz_nice_tablename_titles();
+	if (!empty($titles[$table]))
+		return wrap_text($titles[$table], ['source' => wrap_static('zzform', 'script_path')]);
+
 	$table = explode('_', $table);
 	foreach (array_keys($table) as $id) $table[$id] = ucfirst($table[$id]);
 	$table = implode('/', $table);
 	return wrap_text($table, ['source' => wrap_static('zzform', 'script_path')]);
+}
+
+/**
+ * plain table titles from zzbrick_tables/index.json
+ *
+ * later modules and custom override earlier ones; titles with markup are skipped
+ *
+ * @return array table name without prefix => title
+ */
+function zz_nice_tablename_titles() {
+	static $titles = null;
+	if (isset($titles)) return $titles;
+
+	$titles = [];
+	$files = wrap_collect_files('zzbrick_tables/index.json', 'modules/custom');
+	foreach ($files as $file) {
+		$index = json_decode(file_get_contents($file), true) ?? [];
+		foreach ($index as $key => $entry) {
+			if (empty($entry['title'])) continue;
+			if (str_contains($entry['title'], '<')) continue;
+			$titles[$key] = $entry['title'];
+		}
+	}
+	return $titles;
 }
 
 /**

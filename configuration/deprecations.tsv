@@ -34,7 +34,7 @@
 2023-06-27-5	code	$zz_conf['export_csv_delimiter']	use $zz['setting']['export_csv_delimiter']
 2023-06-27-6	code	$zz_conf['export_csv_no_head']	use $zz['setting']['export_csv_heading'], but opposite value
 2023-06-27-7	code	$zz_conf['export_csv_replace']	use $zz['setting']['export_csv_replace']
-2023-06-27-8	code	$zz_conf['nice_tablename']	use $zz['setting']['zzform_nice_tablename']
+2023-06-27-8	code	$zz_conf['nice_tablename']	use the title in zzbrick_tables/index.json
 2023-06-27-9 	code	$zz_conf['list_display']	use $zz['list']['display']
 2023-06-27-10	code	$zz_conf['multi_delete']	use $zz['list']['batch_delete']
 2023-06-27-11	code	$zz_conf['multi_edit']	use $zz['list']['batch_edit']
@@ -111,3 +111,4 @@
 2026-11-21-1	code_regex	['"]area['"]\s*=>\s*['"]	in path, link and add_details definitions use `route` instead of `area`	zzform/zzform/path.inc.php;leaflet/leaflet/participants-map.inc.php
 2026-11-21-2	code_regex	['"]area_fields['"]	in path definitions use `route_fields` instead of `area_fields`	zzform/zzform/path.inc.php;leaflet/leaflet/participants-map.inc.php
 2026-11-27-1	code	<script src="%%% item geojson %%%"></script>	use `fetch('%%% item geojson %%%')`` instead, see example in leaflet templates
+2026-12-06-1	code	zzform_nice_tablename	move to $zz['title'], read via zzbrick_tables/index.json instead
