@@ -3181,6 +3181,7 @@ function zz_sequence_normalize($ops, $zz_tab) {
 			}
 			$w_sql = vsprintf($my_field['sql']['values_sql'], $values);
 			$record = wrap_db_fetch($w_sql);
+			if (!$record) continue;
 			$my_field['sql']['where'] = vsprintf($my_field['sql']['where'], $record);
 		}
 		if (!empty($my_field['sql']['where'])) {

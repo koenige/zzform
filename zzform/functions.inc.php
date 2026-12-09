@@ -2260,6 +2260,7 @@ function zz_check_values($post, $field_name, $value = NULL) {
 		}
 		if (count($fields) === 3) {
 			if ($get) {
+				if (!isset($post[$fields[0]][$fields[1]][$fields[2]])) return null;
 				return $post[$fields[0]][$fields[1]][$fields[2]];
 			} else {
 				$post[$fields[0]][$fields[1]][$fields[2]] = $value;
@@ -2267,7 +2268,8 @@ function zz_check_values($post, $field_name, $value = NULL) {
 		}
 	} else {
 		if ($get) {
-			return($post[$field_name]);
+			if (!is_array($post) OR !array_key_exists($field_name, $post)) return null;
+			return $post[$field_name];
 		} else {
 			$post[$field_name] = $value;
 		}
