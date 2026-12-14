@@ -152,6 +152,7 @@ function zz_identifier($field) {
 	$idf = zz_identifier_cut($idf, $conf['max_length_field']);
 
 	if ($conf['prefix']) $idf = $conf['prefix'].$idf;
+	if ($conf['suffix']) $idf .= $conf['suffix'];
 	// start always?
 	if ($conf['start_always'])
 		$idf .= $conf['exists'].sprintf($conf['exists_format'], $conf['start']);

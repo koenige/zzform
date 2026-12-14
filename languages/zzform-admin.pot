@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-09 14:41+0000\n"
+"POT-Creation-Date: 2026-12-14 11:03+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -1961,7 +1961,7 @@ msgid "Basename of one or more files that supply this select field’s stored va
 msgstr ""
 
 #: configuration/zz-fields.cfg:217
-#: configuration/zz-fields.cfg:953
+#: configuration/zz-fields.cfg:957
 msgid "Second argument to wrap_tsv_parse(), e.g. module name ratings"
 msgstr ""
 
@@ -2178,575 +2178,579 @@ msgid "Always append start value, even for first occurence of an identifier"
 msgstr ""
 
 #: configuration/zz-fields.cfg:504
+msgid "Suffix that will always be added after identifier, before a suffix for existing identifiers"
+msgstr ""
+
+#: configuration/zz-fields.cfg:508
 msgid "Strip HTML tags with strip_tags()"
 msgstr ""
 
-#: configuration/zz-fields.cfg:509
+#: configuration/zz-fields.cfg:513
 msgid "List of extra fields that are needed to create a query with a unique result"
 msgstr ""
 
-#: configuration/zz-fields.cfg:515
+#: configuration/zz-fields.cfg:519
 msgid "Transform all letters to uppercase?"
 msgstr ""
 
-#: configuration/zz-fields.cfg:520
+#: configuration/zz-fields.cfg:524
 msgid "All fields are required, no empty values accepted"
 msgstr ""
 
-#: configuration/zz-fields.cfg:525
+#: configuration/zz-fields.cfg:529
 msgid "WHERE-condition to be appended to query that checks existence of identifier in database"
 msgstr ""
 
-#: configuration/zz-fields.cfg:530
+#: configuration/zz-fields.cfg:534
 msgid "Instead of automatically generating an identifier, translate this field only if the user enters a translation"
 msgstr ""
 
-#: configuration/zz-fields.cfg:534
-#: configuration/zz-fields.cfg:1200
+#: configuration/zz-fields.cfg:538
+#: configuration/zz-fields.cfg:1204
 msgid "List of definitions that are added to table definition if a condition is not true, indexed by key of condition"
 msgstr ""
 
-#: configuration/zz-fields.cfg:538
+#: configuration/zz-fields.cfg:542
 msgid "List of definitions that are added to table definition if in export mode"
 msgstr ""
 
-#: configuration/zz-fields.cfg:542
+#: configuration/zz-fields.cfg:546
 msgid "List of definitions that are added to table definition if in batch mode"
 msgstr ""
 
-#: configuration/zz-fields.cfg:546
+#: configuration/zz-fields.cfg:550
 msgid "List of definitions that are added to table definition if in revision mode"
 msgstr ""
 
-#: configuration/zz-fields.cfg:550
+#: configuration/zz-fields.cfg:554
 msgid "List of definitions that are added to table definition if in where condition on this field is active"
 msgstr ""
 
-#: configuration/zz-fields.cfg:554
+#: configuration/zz-fields.cfg:558
 msgid "List of definitions that are added to table definition if there is only a single record shown"
 msgstr ""
 
-#: configuration/zz-fields.cfg:559
+#: configuration/zz-fields.cfg:563
 msgid "List of images with title, field name, path, required"
 msgstr ""
 
-#: configuration/zz-fields.cfg:564
+#: configuration/zz-fields.cfg:568
 msgid "Web URL definition for image variant; if set, used instead of path for URL generation; auto-assigned from field path_web if image path is not set explicitly"
 msgstr ""
 
-#: configuration/zz-fields.cfg:570
+#: configuration/zz-fields.cfg:574
 msgid "List of file types that are allowed to upload"
 msgstr ""
 
-#: configuration/zz-fields.cfg:575
+#: configuration/zz-fields.cfg:579
 msgid "Inherit type and format of translated field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:579
+#: configuration/zz-fields.cfg:583
 msgid "Field whose content is not stored in database but is used, e. g., for hook functions"
 msgstr ""
 
-#: configuration/zz-fields.cfg:583
+#: configuration/zz-fields.cfg:587
 msgid "Use `date` for inputs with dates, not `text` (little less flexible, but datepicker)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:588
+#: configuration/zz-fields.cfg:592
 msgid "Displays subrecord td content in next subrecord (not th, not ID), adds spacer if needed"
 msgstr ""
 
-#: configuration/zz-fields.cfg:592
+#: configuration/zz-fields.cfg:596
 msgid "For SQL queries, ID field name; set only if different from first field in SELECT"
 msgstr ""
 
-#: configuration/zz-fields.cfg:596
+#: configuration/zz-fields.cfg:600
 msgid "Key that specifies the usage of a field for KML export"
 msgstr ""
 
-#: configuration/zz-fields.cfg:605
+#: configuration/zz-fields.cfg:609
 msgid "Navigation link put below field value in list view, constructed from field and string values"
 msgstr ""
 
-#: configuration/zz-fields.cfg:611
+#: configuration/zz-fields.cfg:615
 msgid "Mark this field’s `link` definition to use for show link on record foot"
 msgstr ""
 
-#: configuration/zz-fields.cfg:616
+#: configuration/zz-fields.cfg:620
 msgid "Name of the field whose value is displayed in `abbr` element after the displayed value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:621
+#: configuration/zz-fields.cfg:625
 msgid "String to show behind fields in the middle if one or more fields are appended (e. g. comma)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:627
+#: configuration/zz-fields.cfg:631
 msgid "String to show behind the first field if one or more fields are appended (e. g. comma)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:633
+#: configuration/zz-fields.cfg:637
 msgid "Show next field in same column for the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:639
+#: configuration/zz-fields.cfg:643
 msgid "Show title even if list_append = true"
 msgstr ""
 
-#: configuration/zz-fields.cfg:644
+#: configuration/zz-fields.cfg:648
 msgid "Characters shown for concatenation of values for geo point"
 msgstr ""
 
-#: configuration/zz-fields.cfg:650
+#: configuration/zz-fields.cfg:654
 msgid "Function for formatting a field value in the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:657
+#: configuration/zz-fields.cfg:661
 msgid "Function for a field value in the list view if type is 'list_function'"
 msgstr ""
 
-#: configuration/zz-fields.cfg:662
+#: configuration/zz-fields.cfg:666
 msgid "Hide value in list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:667
+#: configuration/zz-fields.cfg:671
 msgid "Do not apply default format to field in list (escape HTML, line breaks)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:672
+#: configuration/zz-fields.cfg:676
 msgid "Generate no link for list view (e. g. for fields of type URL)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:677
+#: configuration/zz-fields.cfg:681
 msgid "Text that is shown before a value in the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:682
+#: configuration/zz-fields.cfg:686
 msgid "Text that is shown before a value of the first field that has others appended in the list view "
 msgstr ""
 
-#: configuration/zz-fields.cfg:688
+#: configuration/zz-fields.cfg:692
 msgid "Text that is shown behind a value in the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:694
+#: configuration/zz-fields.cfg:698
 msgid "Text that is shown behind a value of the last field that was appended in the list view "
 msgstr ""
 
-#: configuration/zz-fields.cfg:700
+#: configuration/zz-fields.cfg:704
 msgid "Unit shown after a value if it is not empty, list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:707
+#: configuration/zz-fields.cfg:711
 msgid "Use this field’s value as username for logging after insert"
 msgstr ""
 
-#: configuration/zz-fields.cfg:711
+#: configuration/zz-fields.cfg:715
 msgid "Marks content in this field (most likely a field with 'display_field' set) if a search is done over one of the fields in the list of fields"
 msgstr ""
 
-#: configuration/zz-fields.cfg:716
+#: configuration/zz-fields.cfg:720
 msgid "Maximum value for number inputs (HTML max attribute); for number_type rating, number of rating symbols"
 msgstr ""
 
-#: configuration/zz-fields.cfg:720
+#: configuration/zz-fields.cfg:724
 msgid "Maximum length of field value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:724
+#: configuration/zz-fields.cfg:728
 msgid "Maximum of allowed detail records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:729
+#: configuration/zz-fields.cfg:733
 msgid "Query to get the maximum number of detail records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:734
+#: configuration/zz-fields.cfg:738
 msgid "Append value to existing field; if set to non-boolean value, use as concatenation string"
 msgstr ""
 
-#: configuration/zz-fields.cfg:737
+#: configuration/zz-fields.cfg:741
 msgid "Records will only be merged if values in this field are all identical"
 msgstr ""
 
-#: configuration/zz-fields.cfg:741
+#: configuration/zz-fields.cfg:745
 msgid "Ignore this field value for merging"
 msgstr ""
 
-#: configuration/zz-fields.cfg:745
+#: configuration/zz-fields.cfg:749
 msgid "Text shown if there are no subtables"
 msgstr ""
 
-#: configuration/zz-fields.cfg:751
+#: configuration/zz-fields.cfg:755
 msgid "Minimum value for number inputs (HTML min attribute)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:755
+#: configuration/zz-fields.cfg:759
 msgid "Minimum length of field value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:759
+#: configuration/zz-fields.cfg:763
 msgid "Minimum of shown detail records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:764
+#: configuration/zz-fields.cfg:768
 msgid "Minimum of required detail records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:769
+#: configuration/zz-fields.cfg:773
 msgid "Query to get the minimum number of detail records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:774
+#: configuration/zz-fields.cfg:778
 msgid "Format tokens for wrap_money() when number_type is currency; value may include currency code (e.g. from CONCAT in SQL)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:788
+#: configuration/zz-fields.cfg:792
 msgid "Another field in the definition whose value must not be identical to this one"
 msgstr ""
 
-#: configuration/zz-fields.cfg:792
+#: configuration/zz-fields.cfg:796
 msgid "Allow to save a value of 0 instead of a NULL value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:796
+#: configuration/zz-fields.cfg:800
 msgid "Allow to save an empty string instead of a NULL value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:800
+#: configuration/zz-fields.cfg:804
 msgid "Define a special type of a number"
 msgstr ""
 
-#: configuration/zz-fields.cfg:809
+#: configuration/zz-fields.cfg:813
 msgid "Per-option data attributes; option_data[explanation][id] becomes data-explanation on that option"
 msgstr ""
 
-#: configuration/zz-fields.cfg:814
+#: configuration/zz-fields.cfg:818
 msgid "List of key/value pairs of a field that must have a value that enables/disables option elements with another value in attributes"
 msgstr ""
 
-#: configuration/zz-fields.cfg:818
+#: configuration/zz-fields.cfg:822
 msgid "Mark upload as optional; adds checkbox to delete uploaded file"
 msgstr ""
 
-#: configuration/zz-fields.cfg:823
+#: configuration/zz-fields.cfg:827
 msgid "Field definitions that are applied if a selection matches"
 msgstr ""
 
-#: configuration/zz-fields.cfg:827
+#: configuration/zz-fields.cfg:831
 msgid "Path for filename"
 msgstr ""
 
-#: configuration/zz-fields.cfg:833
+#: configuration/zz-fields.cfg:837
 msgid "Web URL definition for file; if set, used instead of path for web URL generation (e.g. when original file is in a different folder than thumbnails)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:839
+#: configuration/zz-fields.cfg:843
 msgid "HTML validation pattern attribute"
 msgstr ""
 
-#: configuration/zz-fields.cfg:842
+#: configuration/zz-fields.cfg:846
 msgid "Show a placeholder in an input or textarea field; true: create from field name, otherwise: show this text"
 msgstr ""
 
-#: configuration/zz-fields.cfg:847
+#: configuration/zz-fields.cfg:851
 msgid "Function that is called after validation step for a field with the field value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:851
+#: configuration/zz-fields.cfg:855
 msgid "Marks a field as required for input"
 msgstr ""
 
-#: configuration/zz-fields.cfg:855
+#: configuration/zz-fields.cfg:859
 msgid "Removes local hostname from URLs"
 msgstr ""
 
-#: configuration/zz-fields.cfg:861
+#: configuration/zz-fields.cfg:865
 msgid "round a date to n minutes, defined in setting `zzform_date_round_to_min`"
 msgstr ""
 
-#: configuration/zz-fields.cfg:866
+#: configuration/zz-fields.cfg:870
 msgid "Number of rows for memo fields (textarea)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:873
+#: configuration/zz-fields.cfg:877
 msgid "Extra empty rows when the textarea grows to fit its content; default from setting `zzform_memo_rows_extra`"
 msgstr ""
 
-#: configuration/zz-fields.cfg:880
+#: configuration/zz-fields.cfg:884
 msgid "SQL field that is used for search (e. g. if field name is different from display field)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:884
+#: configuration/zz-fields.cfg:888
 msgid "if detail table is not JOINed to main query, explicitly force to search in detail table query"
 msgstr ""
 
-#: configuration/zz-fields.cfg:888
+#: configuration/zz-fields.cfg:892
 msgid "If there is only one value returning from a query, do not force to use this as the value for the field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:893
+#: configuration/zz-fields.cfg:897
 msgid "If set to true, do not allow to add a subrecord if the query returns no records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:898
+#: configuration/zz-fields.cfg:902
 msgid "save value in database, not ID, for a select"
 msgstr ""
 
-#: configuration/zz-fields.cfg:903
+#: configuration/zz-fields.cfg:907
 msgid "Separator after field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:906
+#: configuration/zz-fields.cfg:910
 msgid "Separator before field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:910
+#: configuration/zz-fields.cfg:914
 msgid "Set values for a SELECT element"
 msgstr ""
 
-#: configuration/zz-fields.cfg:916
+#: configuration/zz-fields.cfg:920
 msgid "Further explanation values defined in 'set', will be shown as full text in the record view, as abbreviation in the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:921
+#: configuration/zz-fields.cfg:925
 msgid "Use content of this folder as values for a set"
 msgstr ""
 
-#: configuration/zz-fields.cfg:926
+#: configuration/zz-fields.cfg:930
 msgid "In record view, show all stored values (comma-separated) instead of only values still defined in 'set' (e. g. if options were removed)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:931
+#: configuration/zz-fields.cfg:935
 msgid "Read values for a set from database"
 msgstr ""
 
-#: configuration/zz-fields.cfg:936
+#: configuration/zz-fields.cfg:940
 msgid "Values that are shown instead of values defined in 'set'"
 msgstr ""
 
-#: configuration/zz-fields.cfg:941
+#: configuration/zz-fields.cfg:945
 msgid "List of translation arrays parallel to 'set' values; used when matching stored set values that may differ from the set value (e. g. translated text)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:947
+#: configuration/zz-fields.cfg:951
 msgid "Basename of one or more files that supply this select field’s stored values and labels—the same as defining `set` and `set_abbr` by hand"
 msgstr ""
 
-#: configuration/zz-fields.cfg:957
+#: configuration/zz-fields.cfg:961
 msgid "Field name that contains the main hierarchy ID"
 msgstr ""
 
-#: configuration/zz-fields.cfg:962
+#: configuration/zz-fields.cfg:966
 msgid "Set to true if hierarchy is in same table to disallow moving items to be children of themselves"
 msgstr ""
 
-#: configuration/zz-fields.cfg:967
+#: configuration/zz-fields.cfg:971
 msgid "ID in result of query that is used as the top of the hierarchical display of records"
 msgstr ""
 
-#: configuration/zz-fields.cfg:973
+#: configuration/zz-fields.cfg:977
 msgid "Instead of saving NULL if no ID is chosen, save value defined in show_hierarchy"
 msgstr ""
 
-#: configuration/zz-fields.cfg:978
+#: configuration/zz-fields.cfg:982
 msgid "Size of an input field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:982
+#: configuration/zz-fields.cfg:986
 msgid "Query to get values for a SELECT field (or existing values of text field)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:988
+#: configuration/zz-fields.cfg:992
 msgid "List of queries for a dependent field reading values that fit for the values entered into the main fields"
 msgstr ""
 
-#: configuration/zz-fields.cfg:995
+#: configuration/zz-fields.cfg:999
 msgid "List of field names that are ignored when searching for a value to be found in a query"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1001
+#: configuration/zz-fields.cfg:1005
 msgid "List of fields that are not shown in SELECT, but used otherwise"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1008
+#: configuration/zz-fields.cfg:1012
 msgid "List of tables, indexed by table primary ID, to use for translations"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1015
+#: configuration/zz-fields.cfg:1019
 msgid "List of extra WHERE clauses appended to this select field’s `sql` or `set_sql` when the form is opened with a table WHERE (from `$_GET['where']` or `$zz['where']`). Each item is either a sprintf template (`where` + `field_name`) or a lookup (`[select_column, form_field, query]`) whose result filters the select"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1024
+#: configuration/zz-fields.cfg:1028
 msgid "Allows you to append the main record ID (passed via id = …) to a WHERE clause in an SQL query"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1030
+#: configuration/zz-fields.cfg:1034
 msgid "Allows you to exclude the main record ID (passed via id != …) via a WHERE clause in an SQL query"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1036
+#: configuration/zz-fields.cfg:1040
 msgid "Select field (or field[column]) whose SQL row supplies a query string merged before validation"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1041
+#: configuration/zz-fields.cfg:1045
 msgid "Keys from `zzform[…]` on the category to merge onto this field; values in setting notation are parsed, lists (like `fields`) replace existing values completely, keyed arrays are merged"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1047
+#: configuration/zz-fields.cfg:1051
 msgid "Show the field title in the record form; false hides the th cell (subtable fields) or leaves it empty (main record)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1053
+#: configuration/zz-fields.cfg:1057
 msgid "Show select options as a vertical list of radio buttons instead of a dropdown or inline radio buttons"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1059
+#: configuration/zz-fields.cfg:1063
 msgid "List of fields where additional, derived values belonging to this field are being stored (typically during validation)."
 msgstr ""
 
-#: configuration/zz-fields.cfg:1064
+#: configuration/zz-fields.cfg:1068
 msgid "Marks a field as the key in a key_value subtable; gets for_action_ignore automatically"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1069
+#: configuration/zz-fields.cfg:1073
 msgid "Marks a field as the value in a key_value subtable; its content determines if a record is saved"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1074
+#: configuration/zz-fields.cfg:1078
 msgid "Text that appears behind value in record view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1079
+#: configuration/zz-fields.cfg:1083
 msgid "Build a sum of the values in this field, show sum in footer"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1084
+#: configuration/zz-fields.cfg:1088
 msgid "Time format for time field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1088
+#: configuration/zz-fields.cfg:1092
 msgid "Title of field, shown in the record and the list view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1095
+#: configuration/zz-fields.cfg:1099
 msgid "Title of field, use if another field is appended to this field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1100
+#: configuration/zz-fields.cfg:1104
 msgid "Text for button for adding a subtable, defaults to `title` if not set"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1105
+#: configuration/zz-fields.cfg:1109
 msgid "Short explanatory text shown below the field title in the record form"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1112
+#: configuration/zz-fields.cfg:1116
 msgid "Title of field in tabular column headers (list view and horizontal detail tables), if it should be different from the record view"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1118
+#: configuration/zz-fields.cfg:1122
 msgid "Translate the values of this field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1124
+#: configuration/zz-fields.cfg:1128
 msgid "Trim field content of spaces"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1129
+#: configuration/zz-fields.cfg:1133
 msgid "Type of field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1174
+#: configuration/zz-fields.cfg:1178
 msgid "Type of field if main type is generic"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1181
+#: configuration/zz-fields.cfg:1185
 msgid "Clean up some typography issues, e. g. quotation marks, spaces, etc."
 msgstr ""
 
-#: configuration/zz-fields.cfg:1185
+#: configuration/zz-fields.cfg:1189
 msgid "Replace two or more spaces in text with one space"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1189
+#: configuration/zz-fields.cfg:1193
 msgid "List of field names that do not need to be shown if first value is already uniquely describing the record"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1194
+#: configuration/zz-fields.cfg:1198
 msgid "Unit shown after a value if it is not empty"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1206
+#: configuration/zz-fields.cfg:1210
 msgid "No. of field that has a file upload that is used as a source for metadata"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1210
+#: configuration/zz-fields.cfg:1214
 msgid "Maximum upload file size for this field; byte suffix allowed (e.g. 2M). Defaults to setting zzform_upload_max_filesize, capped by php.ini upload_max_filesize and post_max_size"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1217
+#: configuration/zz-fields.cfg:1221
 msgid "Key of metadata that is used for the value of this field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1221
+#: configuration/zz-fields.cfg:1225
 msgid "Validation rules for user input on this field, keyed by rule type"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1226
+#: configuration/zz-fields.cfg:1230
 msgid "List of strings that are not allowed to be entered in this field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1231
+#: configuration/zz-fields.cfg:1235
 msgid "Value must be greater than another field; field name or list of field names (first non-empty field is used)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1236
+#: configuration/zz-fields.cfg:1240
 msgid "Value must be greater than or equal to another field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1241
+#: configuration/zz-fields.cfg:1245
 msgid "Value must be smaller than another field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1245
+#: configuration/zz-fields.cfg:1249
 msgid "Value must be smaller than or equal to another field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1249
+#: configuration/zz-fields.cfg:1253
 msgid "Message to show if a validation rule fails, keyed by the same rule type as validate"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1255
+#: configuration/zz-fields.cfg:1259
 msgid "Skip a validate rule when any listed field has a value; keyed by rule type like validate"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1261
+#: configuration/zz-fields.cfg:1265
 msgid "Skip the '>' rule when any of these fields has a value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1266
+#: configuration/zz-fields.cfg:1270
 msgid "Skip the '>=' rule when any of these fields has a value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1270
+#: configuration/zz-fields.cfg:1274
 msgid "Skip the '<' rule when any of these fields has a value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1274
+#: configuration/zz-fields.cfg:1278
 msgid "Skip the '<=' rule when any of these fields has a value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1278
+#: configuration/zz-fields.cfg:1282
 msgid "Skip the forbidden_strings rule when any of these fields has a value"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1282
+#: configuration/zz-fields.cfg:1286
 msgid "Predefined value for a field"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1285
+#: configuration/zz-fields.cfg:1289
 msgid "Resolve username via WebFinger instead of a URL template (for federated services)"
 msgstr ""
 
-#: configuration/zz-fields.cfg:1290
+#: configuration/zz-fields.cfg:1294
 msgid "Split words in the list view, for better readability"
 msgstr ""
 
@@ -3487,7 +3491,7 @@ msgstr ""
 msgid "Error: geocode_sql not defined for field no %d"
 msgstr ""
 
-#: zzform/identifier.inc.php:691
+#: zzform/identifier.inc.php:692
 msgid "Missing field name for redirect"
 msgstr ""
 
