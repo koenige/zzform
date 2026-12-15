@@ -80,23 +80,6 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 		}
 	}
 
-	// enum_title / set_title replace enum / set for display labels on the same field
-	foreach (['enum_title', 'set_title'] as $title_key) {
-		$pattern = '/'.zz_extract_fields_prefix().'\[\''.$title_key.'\'\]'
-			. '(\[\]|\[\'[^\']*\'\]|\["[^"]*"\])?\s*=\s*/';
-		if (!preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) continue;
-
-		foreach ($matches[0] as $index => $match) {
-			$value_offset = $match[1] + strlen($match[0]);
-			$array_suffix = $matches[2][$index][0];
-			$is_array_push = ($array_suffix === '[]');
-			zz_extract_assignment_value(
-				$content, $value_offset, $relative_path, $pot, $title_key,
-				$is_array_push, $entries
-			);
-		}
-	}
-
 	// $zz['key'] = 'value';
 	foreach ($zz_keys as $key) {
 		$pattern = '/\$zz\[\'' . preg_quote($key, '/') . '\'\]\s*=\s*/';
