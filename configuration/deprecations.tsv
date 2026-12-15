@@ -112,3 +112,5 @@
 2026-11-21-2	code_regex	['"]area_fields['"]	in path definitions use `route_fields` instead of `area_fields`	zzform/zzform/path.inc.php;leaflet/leaflet/participants-map.inc.php
 2026-11-27-1	code	<script src="%%% item geojson %%%"></script>	use `fetch('%%% item geojson %%%')`` instead, see example in leaflet templates
 2026-12-06-1	code	zzform_nice_tablename	move to $zz['title'], read via zzbrick_tables/index.json instead
+2026-12-15-1	code	enum_translated	now `enum_aliases`
+2026-12-15-2	code	set_translated	now `set_aliases`

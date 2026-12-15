@@ -3644,14 +3644,14 @@ function zz_field_select_radio_value($field, $record, $value, $label, $pos) {
 
 /**
  * determine whether a field is selected/checked or not
- * allow field to have a translated value via 'enum_translated'
+ * allow field to have alternative stored values via 'enum_aliases', 'set_aliases'
  *
  * @param array $field
  * @param array $record
  * @param mixed $value
  * @return mixed
  *		bool checked or not checked
- *		string value, might change if translated
+ *		string value, alias that matched the stored value
  */
 function zz_field_selected($field, $record, $value) {
 	if (!$record) return false;
@@ -3660,15 +3660,15 @@ function zz_field_selected($field, $record, $value) {
 	// represented by a string
 	if (!empty($field['enum'])) {
 		if ($value == $record[$field['field_name']]) return true;
-		if (!empty($field['enum_translated'])) {
+		if (!empty($field['enum_aliases'])) {
 			$key = array_search($value, $field['enum']);
-			foreach ($field['enum_translated'] as $translations) {
-				if (!array_key_exists($key, $translations)) {
-					wrap_error(['Mismatch of no. of enum translations in field “%s”', ['values' => [$field['title']]]]);
+			foreach ($field['enum_aliases'] as $aliases) {
+				if (!array_key_exists($key, $aliases)) {
+					wrap_error(['Mismatch of no. of enum aliases in field “%s”', ['values' => [$field['title']]]]);
 					continue;
 				}
-				if ($translations[$key] != $record[$field['field_name']]) continue;
-				return $translations[$key];
+				if ($aliases[$key] != $record[$field['field_name']]) continue;
+				return $aliases[$key];
 			}
 		}
 	} elseif (!empty($field['set'])) {
@@ -3683,11 +3683,11 @@ function zz_field_selected($field, $record, $value) {
 			$set = $record[$field['field_name']];
 		}
 		if (in_array($value, $set)) return true;
-		if (!empty($field['set_translated'])) {
+		if (!empty($field['set_aliases'])) {
 			$key = array_search($value, $field['set']);
-			foreach ($field['set_translated'] as $translations) {
-				if (!in_array($translations[$key], $set)) continue;
-				return $translations[$key];
+			foreach ($field['set_aliases'] as $aliases) {
+				if (!in_array($aliases[$key], $set)) continue;
+				return $aliases[$key];
 			}
 		}
 	} elseif (!empty($field['sql'])) {

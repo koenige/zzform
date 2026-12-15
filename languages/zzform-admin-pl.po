@@ -3636,7 +3636,7 @@ msgid "`%s` is not a folder. Check `[\"set_folder\"]` definition."
 msgstr ""
 
 #: zzform/record.inc.php:3740
-msgid "Mismatch of no. of enum translations in field “%s”"
+msgid "Mismatch of no. of enum aliases in field “%s”"
 msgstr ""
 
 #: zzform/record.inc.php:4149
