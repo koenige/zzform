@@ -116,11 +116,12 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 }
 
 /**
- * Field indices whose enum/set values are not shown (…_title or …_tsv)
+ * Field indices whose enum/set values are not translated (…_title, …_tsv or …_translate)
  *
  * When a field has top-level enum_title or set_title, display uses those labels
  * instead of enum/set values (see zz_field_enum_set()). enum_tsv / set_tsv build
- * values at runtime from TSV English strings. Skip extracting literals for those fields.
+ * values at runtime from TSV English strings. enum_translate / set_translate = false
+ * shows the values as they are. Skip extracting literals for those fields.
  *
  * @param string $content file contents with Unix line endings
  * @param string $base_key 'enum' or 'set'
@@ -131,6 +132,7 @@ function zz_extract_enum_skip_indices($content, $base_key = 'enum') {
 	$patterns = [
 		'/'.zz_extract_fields_prefix().'\[\''.$base_key.'_title\'\]\s*=\s*/',
 		'/'.zz_extract_fields_prefix().'\[\''.$base_key.'_tsv\'\]\s*=\s*/',
+		'/'.zz_extract_fields_prefix().'\[\''.$base_key.'_translate\'\]\s*=\s*false\b/i',
 	];
 	foreach ($patterns as $pattern) {
 		if (!preg_match_all($pattern, $content, $matches)) continue;

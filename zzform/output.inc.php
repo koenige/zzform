@@ -557,7 +557,7 @@ function zz_print_multiarray($array, $parent_key = '') {
  * formats an enum/set field for display (list and record)
  *
  * @param array $field
- *		enum_abbr, set_abbr, enum_title, set_title, …
+ *		enum_abbr, set_abbr, enum_title, set_title, enum_translate, set_translate, …
  * @param string $value
  * @param string $type 'full', 'abbr'
  * @param string $key (optional)
@@ -580,7 +580,7 @@ function zz_field_enum_set($field, $value, $type = 'abbr', $key = false) {
 
 	if (!empty($field[$ft.'_title'][$key])) {
 		$text = $field[$ft.'_title'][$key];
-	} elseif ($value !== 0) {
+	} elseif ($value !== 0 AND ($field[$ft.'_translate'] ?? true)) {
 		$text = wrap_text($value, ['source' => wrap_static('zzform', 'script_path')]);
 	} else {
 		$text = $value;
