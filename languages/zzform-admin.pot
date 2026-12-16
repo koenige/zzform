@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-15 13:42+0000\n"
+"POT-Creation-Date: 2026-12-16 11:11+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -1292,515 +1292,515 @@ msgstr ""
 msgid "HTML: title of button"
 msgstr ""
 
-#: configuration/zz.cfg:464
+#: configuration/zz.cfg:465
 msgid "HTML code for submit buttons for several actions below list"
 msgstr ""
 
-#: configuration/zz.cfg:469
+#: configuration/zz.cfg:470
 msgid "Definition of all table columns"
 msgstr ""
 
-#: configuration/zz.cfg:474
+#: configuration/zz.cfg:475
 msgid "ID of currently shown record"
 msgstr ""
 
-#: configuration/zz.cfg:479
+#: configuration/zz.cfg:480
 msgid "IDs of activated records"
 msgstr ""
 
-#: configuration/zz.cfg:485
+#: configuration/zz.cfg:486
 msgid "How the tabular data is displayed"
 msgstr ""
 
-#: configuration/zz.cfg:498
+#: configuration/zz.cfg:499
 msgid "Include path for export script"
 msgstr ""
 
-#: configuration/zz.cfg:502
+#: configuration/zz.cfg:503
 msgid "Function for export script"
 msgstr ""
 
-#: configuration/zz.cfg:506
+#: configuration/zz.cfg:507
 msgid "Use drag and drop in list view to change sort order of records"
 msgstr ""
 
-#: configuration/zz.cfg:510
+#: configuration/zz.cfg:511
 msgid "ID field name in table that saves the sort order"
 msgstr ""
 
-#: configuration/zz.cfg:514
+#: configuration/zz.cfg:515
 msgid "Field name in table where the new sort order is saved"
 msgstr ""
 
-#: configuration/zz.cfg:518
+#: configuration/zz.cfg:519
 msgid "Starting value, if records spawn over several pages"
 msgstr ""
 
-#: configuration/zz.cfg:523
+#: configuration/zz.cfg:524
 msgid "URL that is called via XHR to change order of records"
 msgstr ""
 
-#: configuration/zz.cfg:527
+#: configuration/zz.cfg:528
 msgid "Marker that records should not be marked as checked anymore after e. g. a merge operation"
 msgstr ""
 
-#: configuration/zz.cfg:532
+#: configuration/zz.cfg:533
 msgid "Definition of additional table columns"
 msgstr ""
 
-#: configuration/zz.cfg:537
+#: configuration/zz.cfg:538
 msgid "List of field names that records in list view use for grouping"
 msgstr ""
 
-#: configuration/zz.cfg:542
+#: configuration/zz.cfg:543
 msgid "HTML code for group titles"
 msgstr ""
 
-#: configuration/zz.cfg:547
+#: configuration/zz.cfg:548
 msgid "Internal list of grouped fields by no."
 msgstr ""
 
-#: configuration/zz.cfg:552
+#: configuration/zz.cfg:553
 msgid "Don't show a table head for link to details until necessary"
 msgstr ""
 
-#: configuration/zz.cfg:557
+#: configuration/zz.cfg:558
 msgid "Don’t show a table head for link to modes until necessary"
 msgstr ""
 
-#: configuration/zz.cfg:562
+#: configuration/zz.cfg:563
 msgid "Check all columns in list and hide columns if they are empty, behaviour is equivalent to 'hide_in_list_if_empty' on a per field basis"
 msgstr ""
 
-#: configuration/zz.cfg:566
+#: configuration/zz.cfg:567
 msgid "Do not show message that there are no records if there are none"
 msgstr ""
 
-#: configuration/zz.cfg:570
+#: configuration/zz.cfg:571
 msgid "Show list with hierarchy"
 msgstr ""
 
-#: configuration/zz.cfg:575
+#: configuration/zz.cfg:576
 msgid "Display hierarchy in this field, i. e. this field gets indented"
 msgstr ""
 
-#: configuration/zz.cfg:579
+#: configuration/zz.cfg:580
 msgid "Do not show uppermost value in list, just subtree"
 msgstr ""
 
-#: configuration/zz.cfg:583
+#: configuration/zz.cfg:584
 msgid "Top ID value if just a subset of the records are shown"
 msgstr ""
 
-#: configuration/zz.cfg:587
+#: configuration/zz.cfg:588
 msgid "ID field name "
 msgstr ""
 
-#: configuration/zz.cfg:592
+#: configuration/zz.cfg:593
 msgid "Main ID field name"
 msgstr ""
 
-#: configuration/zz.cfg:596
+#: configuration/zz.cfg:597
 msgid "Allow to merge records"
 msgstr ""
 
-#: configuration/zz.cfg:620
+#: configuration/zz.cfg:621
 msgid "Never show link above list to add a new record"
 msgstr ""
 
-#: configuration/zz.cfg:624
+#: configuration/zz.cfg:625
 msgid "Internal marker that multiple records can be selected, e. g. for batch_function or merge"
 msgstr ""
 
-#: configuration/zz.cfg:629
+#: configuration/zz.cfg:630
 msgid "Sums per column"
 msgstr ""
 
-#: configuration/zz.cfg:634
+#: configuration/zz.cfg:635
 msgid "Sums per group per column"
 msgstr ""
 
-#: configuration/zz.cfg:639
+#: configuration/zz.cfg:640
 msgid "Shows table foot, e. g. for sums of individual values"
 msgstr ""
 
-#: configuration/zz.cfg:643
+#: configuration/zz.cfg:644
 msgid "Page-level configuration, passed through to `$page`"
 msgstr ""
 
-#: configuration/zz.cfg:648
+#: configuration/zz.cfg:649
 msgid "Breadcrumbs for page"
 msgstr ""
 
-#: configuration/zz.cfg:652
+#: configuration/zz.cfg:653
 msgid "Do not show page title in breadcrumb navigation"
 msgstr ""
 
-#: configuration/zz.cfg:656
+#: configuration/zz.cfg:657
 msgid "Referer which links back to previous page, overwrites $zz['page']['referer'] and must be array with field1, string1 etc."
 msgstr ""
 
-#: configuration/zz.cfg:661
+#: configuration/zz.cfg:662
 msgid "List of variables that can be used in page template via extra_{key}"
 msgstr ""
 
-#: configuration/zz.cfg:665
+#: configuration/zz.cfg:666
 msgid "HTML code for page HEAD section"
 msgstr ""
 
-#: configuration/zz.cfg:669
+#: configuration/zz.cfg:670
 msgid "Set link tags for webpage"
 msgstr ""
 
-#: configuration/zz.cfg:673
+#: configuration/zz.cfg:674
 msgid "Set meta tags for webpage"
 msgstr ""
 
-#: configuration/zz.cfg:677
+#: configuration/zz.cfg:678
 msgid "List of allowed query strings, as in `$page['query_strings']`"
 msgstr ""
 
-#: configuration/zz.cfg:681
+#: configuration/zz.cfg:682
 msgid "URL to redirect to after form submission or cancel"
 msgstr ""
 
-#: configuration/zz.cfg:684
+#: configuration/zz.cfg:685
 msgid "List of request functions that are called after record form/list is created"
 msgstr ""
 
-#: configuration/zz.cfg:689
+#: configuration/zz.cfg:690
 msgid "List of show functions that are called after record form/list is created"
 msgstr ""
 
-#: configuration/zz.cfg:694
+#: configuration/zz.cfg:695
 msgid "Page title, set inside zzform"
 msgstr ""
 
-#: configuration/zz.cfg:697
+#: configuration/zz.cfg:698
 msgid "Record-level configuration options for form behavior and actions"
 msgstr ""
 
-#: configuration/zz.cfg:702
+#: configuration/zz.cfg:703
 msgid "Current action being performed on the record"
 msgstr ""
 
-#: configuration/zz.cfg:712
+#: configuration/zz.cfg:713
 msgid "Add or do not add data"
 msgstr ""
 
-#: configuration/zz.cfg:717
+#: configuration/zz.cfg:718
 msgid "Always show an empty detail record form even if no detail records exist"
 msgstr ""
 
-#: configuration/zz.cfg:721
+#: configuration/zz.cfg:722
 msgid "Show or hide the cancel link in the form"
 msgstr ""
 
-#: configuration/zz.cfg:726
+#: configuration/zz.cfg:727
 msgid "Show action: copy"
 msgstr ""
 
-#: configuration/zz.cfg:730
+#: configuration/zz.cfg:731
 msgid "Show action: delete"
 msgstr ""
 
-#: configuration/zz.cfg:735
+#: configuration/zz.cfg:736
 msgid "Show action: edit"
 msgstr ""
 
-#: configuration/zz.cfg:740
+#: configuration/zz.cfg:741
 msgid "Anchor (#id) for form, if needed"
 msgstr ""
 
-#: configuration/zz.cfg:743
+#: configuration/zz.cfg:744
 msgid "Markdown code for HTML block directly after form heading"
 msgstr ""
 
-#: configuration/zz.cfg:746
+#: configuration/zz.cfg:747
 msgid "Hide the OK button in the form"
 msgstr ""
 
-#: configuration/zz.cfg:750
+#: configuration/zz.cfg:751
 msgid "Perform check if enough time between calling the form and sending it has passed, for spam prevention"
 msgstr ""
 
-#: configuration/zz.cfg:754
+#: configuration/zz.cfg:755
 msgid "Whether to query records from database"
 msgstr ""
 
-#: configuration/zz.cfg:759
+#: configuration/zz.cfg:760
 msgid "Redirect to referer if there are no records left after deletion"
 msgstr ""
 
-#: configuration/zz.cfg:763
+#: configuration/zz.cfg:764
 msgid "List of redirects after successful operations"
 msgstr ""
 
-#: configuration/zz.cfg:767
+#: configuration/zz.cfg:768
 msgid "URL to redirect to after successful deletion"
 msgstr ""
 
-#: configuration/zz.cfg:770
+#: configuration/zz.cfg:771
 msgid "URL to redirect to after successful insertion"
 msgstr ""
 
-#: configuration/zz.cfg:773
+#: configuration/zz.cfg:774
 msgid "URL to redirect to after successful update"
 msgstr ""
 
-#: configuration/zz.cfg:776
+#: configuration/zz.cfg:777
 msgid "Key: int, value: $no"
 msgstr ""
 
-#: configuration/zz.cfg:781
+#: configuration/zz.cfg:782
 msgid "Save number of subtables, key: $tab, value: $no or $no-$subno"
 msgstr ""
 
-#: configuration/zz.cfg:785
+#: configuration/zz.cfg:786
 msgid "Show action: view"
 msgstr ""
 
-#: configuration/zz.cfg:789
+#: configuration/zz.cfg:790
 msgid "False: no upload, true: upload possible"
 msgstr ""
 
-#: configuration/zz.cfg:794
+#: configuration/zz.cfg:795
 msgid "WHERE conditions applied to the record query (field name => value per table name)"
 msgstr ""
 
-#: configuration/zz.cfg:799
+#: configuration/zz.cfg:800
 msgid "Internal list of field configurations"
 msgstr ""
 
-#: configuration/zz.cfg:808
+#: configuration/zz.cfg:809
 msgid "If active, call revision hooks, as in `revisions_only`"
 msgstr ""
 
-#: configuration/zz.cfg:812
+#: configuration/zz.cfg:813
 msgid "Internal hook, activated if `revision_id` is found"
 msgstr ""
 
-#: configuration/zz.cfg:817
+#: configuration/zz.cfg:818
 msgid "Activate revisions mode, writing changes into revisions table, not into content tables directly"
 msgstr ""
 
-#: configuration/zz.cfg:821
+#: configuration/zz.cfg:822
 msgid "URL path to the revisions view, set if custom URL is needed"
 msgstr ""
 
-#: configuration/zz.cfg:825
+#: configuration/zz.cfg:826
 msgid "List of redirects that will be added to the database redirects table if an identifier is updated or a record with an identifier is deleted. Might be list of strings (old and new pattern is equal), list of arrays (old and new patterns differ); field_name may be set optionally if more than one identifier is in the field list."
 msgstr ""
 
-#: configuration/zz.cfg:829
+#: configuration/zz.cfg:830
 msgid "Settings that you normally set via wrap_setting() but that won’t be set in multi()-calls (e. g. disallowing a child script to change zzform_limit for the main script)"
 msgstr ""
 
-#: configuration/zz.cfg:833
+#: configuration/zz.cfg:834
 msgid "SQL statement for list display and to get field values for form display"
 msgstr ""
 
-#: configuration/zz.cfg:837
+#: configuration/zz.cfg:838
 msgid "SQL statement, part must begin with ' ORDER BY', to sort database table"
 msgstr ""
 
-#: configuration/zz.cfg:841
+#: configuration/zz.cfg:842
 msgid "Separate SQL query for counting records if main query is too heavy"
 msgstr ""
 
-#: configuration/zz.cfg:845
+#: configuration/zz.cfg:846
 msgid "If SQL query is too complex, additional values can be read via 'sql_extra' queries"
 msgstr ""
 
-#: configuration/zz.cfg:850
+#: configuration/zz.cfg:851
 msgid "SQL query which will be used only for record view, not for list view, use `sql` if not set"
 msgstr ""
 
-#: configuration/zz.cfg:855
+#: configuration/zz.cfg:856
 msgid "Allows translation for this table (or key => table or list of tables or keys and tables) with wrap_translate()"
 msgstr ""
 
-#: configuration/zz.cfg:859
+#: configuration/zz.cfg:860
 msgid "SQL query without LIMIT clause, used internally for counting and filtering"
 msgstr ""
 
-#: configuration/zz.cfg:864
+#: configuration/zz.cfg:865
 msgid "SQL query without WHERE clause, used internally before applying conditions"
 msgstr ""
 
-#: configuration/zz.cfg:869
+#: configuration/zz.cfg:870
 msgid "Configuration to display records of a detail table"
 msgstr ""
 
-#: configuration/zz.cfg:876
+#: configuration/zz.cfg:877
 msgid "Text that is used to concat fields in subselect"
 msgstr ""
 
-#: configuration/zz.cfg:880
+#: configuration/zz.cfg:881
 msgid "Text that is used to concat rows in subselect"
 msgstr ""
 
-#: configuration/zz.cfg:884
+#: configuration/zz.cfg:885
 msgid "Show count of detail records before values"
 msgstr ""
 
-#: configuration/zz.cfg:889
+#: configuration/zz.cfg:890
 msgid "Shows result of SQL query in key/value pairs (key = list head, value = column value)"
 msgstr ""
 
-#: configuration/zz.cfg:894
+#: configuration/zz.cfg:895
 msgid "Do not mark search string in subselect text, e. g. if there’s HTML code"
 msgstr ""
 
-#: configuration/zz.cfg:898
+#: configuration/zz.cfg:899
 msgid "Do not export HTML code for detail records"
 msgstr ""
 
-#: configuration/zz.cfg:903
+#: configuration/zz.cfg:904
 msgid "Link just around one of the field values, set by index"
 msgstr ""
 
-#: configuration/zz.cfg:908
+#: configuration/zz.cfg:909
 msgid "Text that is added before field n (per field index in SQL query)"
 msgstr ""
 
-#: configuration/zz.cfg:913
+#: configuration/zz.cfg:914
 msgid "HTML code or text which will be shown after the field value"
 msgstr ""
 
-#: configuration/zz.cfg:918
+#: configuration/zz.cfg:919
 msgid "Path for image, created created with makelink() from subselect data"
 msgstr ""
 
-#: configuration/zz.cfg:923
+#: configuration/zz.cfg:924
 msgid "Function to format fields"
 msgstr ""
 
-#: configuration/zz.cfg:929
+#: configuration/zz.cfg:930
 msgid "HTML code or text which will be shown before the field value"
 msgstr ""
 
-#: configuration/zz.cfg:934
+#: configuration/zz.cfg:935
 msgid "Path for link, created with makelink() from subselect data"
 msgstr ""
 
-#: configuration/zz.cfg:939
+#: configuration/zz.cfg:940
 msgid "Function or list of functions to format individual fields in detail record list"
 msgstr ""
 
-#: configuration/zz.cfg:943
+#: configuration/zz.cfg:944
 msgid "Function to format the entire detail record"
 msgstr ""
 
-#: configuration/zz.cfg:947
+#: configuration/zz.cfg:948
 msgid "Text to display before each record"
 msgstr ""
 
-#: configuration/zz.cfg:950
+#: configuration/zz.cfg:951
 msgid "Query to get values for detail records"
 msgstr ""
 
-#: configuration/zz.cfg:955
+#: configuration/zz.cfg:956
 msgid "List of fields to ignore when displaying detail records"
 msgstr ""
 
-#: configuration/zz.cfg:962
+#: configuration/zz.cfg:963
 msgid "Translation matrix for detail records, e. g. id_field_name => table"
 msgstr ""
 
-#: configuration/zz.cfg:967
+#: configuration/zz.cfg:968
 msgid "Text to display after each record"
 msgstr ""
 
-#: configuration/zz.cfg:971
+#: configuration/zz.cfg:972
 msgid "Configuration for subtitle display below the main heading"
 msgstr ""
 
-#: configuration/zz.cfg:975
+#: configuration/zz.cfg:976
 msgid "Text between subtitle values. A list gives a different separator before each value. Default is a space"
 msgstr ""
 
-#: configuration/zz.cfg:979
+#: configuration/zz.cfg:980
 msgid "Use the active WHERE value as the subtitle text for an enum field"
 msgstr ""
 
-#: configuration/zz.cfg:983
+#: configuration/zz.cfg:984
 msgid "Function or list of functions applied to subtitle values, indexed like var"
 msgstr ""
 
-#: configuration/zz.cfg:989
+#: configuration/zz.cfg:990
 msgid "URL the subtitle links to. The active record ID is appended as show= unless link_no_append is set"
 msgstr ""
 
-#: configuration/zz.cfg:994
+#: configuration/zz.cfg:995
 msgid "Do not append show= and the record ID to the subtitle link"
 msgstr ""
 
-#: configuration/zz.cfg:999
+#: configuration/zz.cfg:1000
 msgid "Query to get values for subtitle"
 msgstr ""
 
-#: configuration/zz.cfg:1004
+#: configuration/zz.cfg:1005
 msgid "Use the active WHERE value as the subtitle text"
 msgstr ""
 
-#: configuration/zz.cfg:1008
+#: configuration/zz.cfg:1009
 msgid "List of field names used for subtitle"
 msgstr ""
 
-#: configuration/zz.cfg:1014
+#: configuration/zz.cfg:1015
 msgid "Text block used for subtitle"
 msgstr ""
 
-#: configuration/zz.cfg:1018
+#: configuration/zz.cfg:1019
 msgid "Name of database table (might include database name as well, e. g. Database.Table)"
 msgstr ""
 
-#: configuration/zz.cfg:1021
+#: configuration/zz.cfg:1022
 msgid "List of table names to use for WHERE conditions when multiple tables are involved, indexed by field name"
 msgstr ""
 
-#: configuration/zz.cfg:1025
+#: configuration/zz.cfg:1026
 msgid "Optional: h1-heading to be used for form instead of $zz['table']"
 msgstr ""
 
-#: configuration/zz.cfg:1029
+#: configuration/zz.cfg:1030
 msgid "List of URLs that are triggered after the corresponding hooks are executed"
 msgstr ""
 
-#: configuration/zz.cfg:1033
+#: configuration/zz.cfg:1034
 msgid "URL triggered after a successful update, but before files are moved"
 msgstr ""
 
-#: configuration/zz.cfg:1040
+#: configuration/zz.cfg:1041
 msgid "Describes UNIQUE key for detail tables. For updates via zzform_multi() which do not know the record ID of the detail table this can be used to avoid getting this ID first."
 msgstr ""
 
-#: configuration/zz.cfg:1045
+#: configuration/zz.cfg:1046
 msgid "For UNIQUE keys, do not use a field for the check if its value is NULL"
 msgstr ""
 
-#: configuration/zz.cfg:1049
+#: configuration/zz.cfg:1050
 msgid "Configurations indexed by key that is applied if condition with this key is evaluated as false"
 msgstr ""
 
-#: configuration/zz.cfg:1053
+#: configuration/zz.cfg:1054
 msgid "Variables for internal use inside zzform, later available via wrap_static('zzform')"
 msgstr ""
 
-#: configuration/zz.cfg:1057
+#: configuration/zz.cfg:1058
 msgid "WHERE condition for record, like via URL where[some_id]=10"
 msgstr ""
 
-#: configuration/zz.cfg:1061
+#: configuration/zz.cfg:1062
 msgid "Internal list of WHERE conditions"
 msgstr ""
 
-#: configuration/zz.cfg:1067
+#: configuration/zz.cfg:1068
 msgid "Values from GET, key `where`, used for conditions"
 msgstr ""
 
-#: configuration/zz.cfg:1072
+#: configuration/zz.cfg:1073
 msgid "Values from GET, key `add`, used for conditions"
 msgstr ""
 

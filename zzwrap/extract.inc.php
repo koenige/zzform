@@ -81,18 +81,10 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	}
 
 	// $zz['key'] = 'value';
-	foreach ($zz_keys as $key) {
-		$pattern = '/\$zz\[\'' . preg_quote($key, '/') . '\'\]\s*=\s*/';
-		if (!preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) continue;
-
-		foreach ($matches[0] as $match) {
-			$value_offset = $match[1] + strlen($match[0]);
-			zz_extract_assignment_value(
-				$content, $value_offset, $relative_path, $pot, $key,
-				false, $entries
-			);
-		}
-	}
+	// $zz['key']['subkey'] = 'value';
+	// $zz['key'][]['subkey'] = 'value'; $zz['key'][] = ['subkey' => 'value'];
+	foreach ($zz_keys as $key)
+		zz_extract_zz_key($content, $relative_path, $pot, $key, $entries);
 
 	// implicit titles: field_name without explicit title
 	zz_extract_implicit_titles($content, $relative_path, $pot, $entries);
@@ -167,6 +159,140 @@ function zz_extract_implicit_titles($content, $relative_path, $pot, &$entries) {
 			wrap_extract_line_number($content, $matches[2][$index][1])
 		);
 		wrap_extract_add($entries, $title, $reference, $pot);
+	}
+}
+
+/**
+ * Extract values of a translatable $zz key, nested keys included
+ *
+ * key notation as in zz.cfg: title, list[batch_function][][title]
+ * an empty part [] stands for a list element: its index may be empty,
+ * a number, a string or a variable; if the element is assigned as an array
+ * literal, the value of the remaining key inside the literal is extracted
+ *
+ * @param string $content file contents with Unix line endings
+ * @param string $relative_path path relative to package folder
+ * @param string $pot translate_pot suffix
+ * @param string $key key name from zz.cfg
+ * @param array $entries collected entries (by reference)
+ * @return void
+ */
+function zz_extract_zz_key($content, $relative_path, $pot, $key, &$entries) {
+	$parts = zz_extract_zz_key_parts($key);
+	$list_index = array_search('', $parts, true);
+	if ($list_index === false) {
+		$pattern = '/\$zz'.zz_extract_zz_key_regex($parts).'\s*=\s*/';
+		zz_extract_zz_key_assignments($content, $relative_path, $pot, $key, $pattern, $entries);
+		return;
+	}
+
+	$prefix = zz_extract_zz_key_regex(array_slice($parts, 0, $list_index));
+	$subkeys = array_slice($parts, $list_index + 1);
+	$element = '\[(?:\d*|\'[^\']*\'|"[^"]*"|\$\w+)\]';
+
+	// $zz['key'][n]['subkey'] = 'value';
+	$pattern = '/\$zz'.$prefix.$element.zz_extract_zz_key_regex($subkeys).'\s*=\s*/';
+	zz_extract_zz_key_assignments($content, $relative_path, $pot, $key, $pattern, $entries);
+
+	// $zz['key'][] = ['subkey' => 'value'];
+	if (count($subkeys) !== 1) return;
+	$pattern = '/\$zz'.$prefix.$element.'\s*=\s*(?=\[)/';
+	if (!preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) return;
+	foreach ($matches[0] as $match) {
+		$value_offset = $match[1] + strlen($match[0]);
+		zz_extract_array_key_value(
+			$content, $value_offset, $relative_path, $pot, $key, reset($subkeys), $entries
+		);
+	}
+}
+
+/**
+ * Split a key in zz.cfg notation into its parts
+ *
+ * @param string $key e. g. list[batch_function][][title]
+ * @return array e. g. ['list', 'batch_function', '', 'title']
+ */
+function zz_extract_zz_key_parts($key) {
+	$pos = strpos($key, '[');
+	if ($pos === false) return [$key];
+	$parts = [substr($key, 0, $pos)];
+	preg_match_all('/\[([^\]]*)\]/', substr($key, $pos), $matches);
+	return array_merge($parts, $matches[1]);
+}
+
+/**
+ * Regex fragment for array access with given key parts
+ *
+ * @param array $parts
+ * @return string e. g. \['list'\]\['batch_function'\]
+ */
+function zz_extract_zz_key_regex($parts) {
+	$regex = '';
+	foreach ($parts as $part)
+		$regex .= '\[\''.preg_quote($part, '/').'\'\]';
+	return $regex;
+}
+
+/**
+ * Extract the RHS of all assignments matching a pattern
+ *
+ * @param string $content file contents
+ * @param string $relative_path path relative to package folder
+ * @param string $pot translate_pot suffix
+ * @param string $key the key name (for warnings)
+ * @param string $pattern regex ending before the value
+ * @param array $entries collected entries (by reference)
+ * @return void
+ */
+function zz_extract_zz_key_assignments($content, $relative_path, $pot, $key, $pattern, &$entries) {
+	if (!preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) return;
+	foreach ($matches[0] as $match) {
+		$value_offset = $match[1] + strlen($match[0]);
+		zz_extract_assignment_value(
+			$content, $value_offset, $relative_path, $pot, $key,
+			false, $entries
+		);
+	}
+}
+
+/**
+ * Extract the value of one key from an array literal
+ *
+ * ['title' => 'Create download link', 'function' => '…']
+ *
+ * @param string $content file contents
+ * @param int $offset byte offset of opening [
+ * @param string $relative_path path relative to package folder
+ * @param string $pot translate_pot suffix
+ * @param string $key the key name from zz.cfg (for warnings)
+ * @param string $array_key key inside the array literal
+ * @param array $entries collected entries (by reference)
+ * @return void
+ */
+function zz_extract_array_key_value($content, $offset, $relative_path, $pot, $key, $array_key, &$entries) {
+	$length = strlen($content);
+	$pos = $offset + 1;
+
+	while ($pos < $length) {
+		if (preg_match('/\G\s*/', $content, $ws, 0, $pos))
+			$pos += strlen($ws[0]);
+		if ($pos >= $length) return;
+		if ($content[$pos] === ']') return;
+		if ($content[$pos] === ',') {
+			$pos++;
+			continue;
+		}
+		if (preg_match('/\G(\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*")\s*=>\s*/', $content, $matches, 0, $pos)) {
+			$found = zz_extract_string_at($content, $pos) === $array_key;
+			$pos += strlen($matches[0]);
+			if ($found) {
+				zz_extract_assignment_value(
+					$content, $pos, $relative_path, $pot, $key, false, $entries
+				);
+				return;
+			}
+		}
+		$pos = zz_extract_skip_element($content, $pos);
 	}
 }
 
@@ -492,7 +618,7 @@ function zz_extract_cfg_translate_keys($content) {
 		$line = trim($line);
 		if ($line === '' OR $line[0] === ';') continue;
 
-		if (preg_match('/^\["?([^"\]]+)"?\]$/', $line, $match)) {
+		if (preg_match('/^\["?(.+?)"?\]$/', $line, $match)) {
 			$current_section = $match[1];
 			continue;
 		}
