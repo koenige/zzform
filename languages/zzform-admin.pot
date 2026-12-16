@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-16 11:11+0000\n"
+"POT-Creation-Date: 2026-12-16 11:25+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -3371,39 +3371,39 @@ msgstr ""
 msgid "Unable to update data in table %s."
 msgstr ""
 
-#: zzform/action.inc.php:530
+#: zzform/action.inc.php:531
 msgid "Update of timestamp failed (ID %d), query: %s"
 msgstr ""
 
-#: zzform/action.inc.php:622
+#: zzform/action.inc.php:623
 msgid "Update without existing record? Record: %s"
 msgstr ""
 
-#: zzform/action.inc.php:686
+#: zzform/action.inc.php:687
 msgid "Query: %s"
 msgstr ""
 
-#: zzform/action.inc.php:823
+#: zzform/action.inc.php:824
 msgid "Hook function %s was not found. Continuing without hook."
 msgstr ""
 
-#: zzform/action.inc.php:847
+#: zzform/action.inc.php:848
 msgid "Function for hook (%s) tries to set record_replace. Will not be evaluated at this point."
 msgstr ""
 
-#: zzform/action.inc.php:1513
+#: zzform/action.inc.php:1514
 msgid "Folder cannot be renamed."
 msgstr ""
 
-#: zzform/action.inc.php:1519
+#: zzform/action.inc.php:1520
 msgid "There is already a folder by that name."
 msgstr ""
 
-#: zzform/action.inc.php:2752
+#: zzform/action.inc.php:2753
 msgid "(Encryption: %s, existing hash: %s, entered hash: %s)"
 msgstr ""
 
-#: zzform/action.inc.php:3239
+#: zzform/action.inc.php:3240
 msgid "Field has no maximum integer value (is it an integer?): %s.%s.%s"
 msgstr ""
 

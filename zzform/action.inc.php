@@ -159,7 +159,8 @@ function zz_action($ops, $zz_tab, $validation, $zz_record) {
 		$validation = zz_action_referer();
 		if (!$validation) wrap_static('zzform_output', 'resend_form_required', true);
 	}
-	if (wrap_static('zzform_output', 'resend_form_required'))
+	if (!wrap_static('zzform_output', 'batch_mode')
+		AND wrap_static('zzform_output', 'resend_form_required'))
 		$validation = false;
 	
 	if (!$validation) {
