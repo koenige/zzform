@@ -862,6 +862,8 @@ function zz_action_function($type, $ops, $zz_tab) {
  * @param array $change string 'output', array 'record_replace',
  *		array 'validation_fields', bool 'no_validation', array 'integrity_delete',
  *		array 'change_info', string 'output_form'
+ *		'validation_fields' per index and field name: string 'class' (error,
+ *		reselect), string 'explanation' (used as is), string '_msg' (translated)
  * @return array [$ops, $zz_tab]
  */
 function zz_action_change($ops, $zz_tab, $change) {
@@ -906,17 +908,18 @@ function zz_action_change($ops, $zz_tab, $change) {
 						if ($fields[$field['field_name']]['class'] === 'reselect')
 							$zz_tab[$tab][$rec]['fields'][$no]['mark_reselect'] = true;
 					}
-					if (!empty($fields[$field['field_name']]['explanation'])) {
+					$explanation = zz_action_change_explanation($fields[$field['field_name']]);
+					if ($explanation) {
 						if (empty($zz_tab[$tab][$rec]['fields'][$no]['explanation']))
 							$zz_tab[$tab][$rec]['fields'][$no]['explanation'] = '';
-						$zz_tab[$tab][$rec]['fields'][$no]['explanation'] .= wrap_text($fields[$field['field_name']]['explanation'], ['source' => wrap_static('zzform', 'script_path')]);
+						$zz_tab[$tab][$rec]['fields'][$no]['explanation'] .= $explanation;
 					}
 					if (($fields[$field['field_name']]['class'] ?? '') === 'error') {
 						$zz_tab[$tab][$rec]['fields'][$no]['check_validation'] = false;
-						if (!empty($fields[$field['field_name']]['explanation'])) {
+						if ($explanation) {
 							// messages are joined and passed through vsprintf()
 							$zz_tab[$tab][$rec]['fields'][$no]['validation_error']['_msg'] = str_replace(
-								'%', '%%', wrap_text($fields[$field['field_name']]['explanation'], ['source' => wrap_static('zzform', 'script_path')])
+								'%', '%%', $explanation
 							);
 						}
 					}
@@ -963,6 +966,20 @@ function zz_action_change($ops, $zz_tab, $change) {
 		}
 	}
 	return [$ops, $zz_tab];
+}
+
+/**
+ * explanation for a field marked by a hook
+ *
+ * @param array $field_change 'explanation' is used as is, '_msg' is translated
+ * @return string
+ */
+function zz_action_change_explanation($field_change) {
+	$explanation = $field_change['explanation'] ?? '';
+	if (empty($field_change['_msg'])) return $explanation;
+	return $explanation.wrap_text($field_change['_msg'], [
+		'source' => wrap_static('zzform', 'script_path')
+	]);
 }
 
 /**

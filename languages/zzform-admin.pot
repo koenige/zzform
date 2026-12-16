@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-16 12:13+0000\n"
+"POT-Creation-Date: 2026-12-16 12:28+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -3391,19 +3391,19 @@ msgstr ""
 msgid "Function for hook (%s) tries to set record_replace. Will not be evaluated at this point."
 msgstr ""
 
-#: zzform/action.inc.php:1514
+#: zzform/action.inc.php:1531
 msgid "Folder cannot be renamed."
 msgstr ""
 
-#: zzform/action.inc.php:1520
+#: zzform/action.inc.php:1537
 msgid "There is already a folder by that name."
 msgstr ""
 
-#: zzform/action.inc.php:2753
+#: zzform/action.inc.php:2770
 msgid "(Encryption: %s, existing hash: %s, entered hash: %s)"
 msgstr ""
 
-#: zzform/action.inc.php:3240
+#: zzform/action.inc.php:3257
 msgid "Field has no maximum integer value (is it an integer?): %s.%s.%s"
 msgstr ""
 

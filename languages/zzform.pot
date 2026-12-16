@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-16 12:16+0000\n"
+"POT-Creation-Date: 2026-12-16 12:28+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -556,96 +556,96 @@ msgstr ""
 msgid "There was a problem with the detail record."
 msgstr ""
 
-#: zzform/action.inc.php:1917
-#: zzform/action.inc.php:1935
+#: zzform/action.inc.php:1934
+#: zzform/action.inc.php:1952
 msgid "The number %d is too high. Maximum value is %d."
 msgstr ""
 
 # Record form: Change password
-#: zzform/action.inc.php:1983
+#: zzform/action.inc.php:2000
 msgid "Please enter your current password and twice your new password."
 msgstr ""
 
 # Record form: Validation, displayed inside form
-#: zzform/action.inc.php:2262
+#: zzform/action.inc.php:2279
 msgid "Text is too long (max. %d characters, %d submitted)."
 msgstr ""
 
 # Record form: Validation, displayed inside form
-#: zzform/action.inc.php:2274
+#: zzform/action.inc.php:2291
 msgid "Text is too short (min. %d characters, %d submitted)."
 msgstr ""
 
-#: zzform/action.inc.php:2298
+#: zzform/action.inc.php:2315
 msgid "Array <em>“%s”</em> does not match pattern <em>“%s”</em>"
 msgstr ""
 
-#: zzform/action.inc.php:2305
+#: zzform/action.inc.php:2322
 msgid "Value <em>“%s”</em> does not match pattern <em>“%s”</em>"
 msgstr ""
 
-#: zzform/action.inc.php:2331
+#: zzform/action.inc.php:2348
 msgid "unkown"
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2337
+#: zzform/action.inc.php:2354
 msgid "Value in field <em>“%s”</em> must not be identical to field <em>“%s”</em>."
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2664
+#: zzform/action.inc.php:2681
 msgid "String <em>“%s”</em> is not allowed"
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2686
+#: zzform/action.inc.php:2703
 msgid "Value “%s” needs to be greater than “%s”."
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2688
+#: zzform/action.inc.php:2705
 msgid "Value “%s” needs to be greater than or equal to “%s”."
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2690
+#: zzform/action.inc.php:2707
 msgid "Value “%s” needs to be smaller than “%s”."
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2692
+#: zzform/action.inc.php:2709
 msgid "Value “%s” needs to be smaller than or equal to “%s”."
 msgstr ""
 
 # Record form: Change password
-#: zzform/action.inc.php:2733
+#: zzform/action.inc.php:2750
 msgid "New passwords do not match. Please try again."
 msgstr ""
 
 # Record form: Change password
-#: zzform/action.inc.php:2742
+#: zzform/action.inc.php:2759
 msgid "New and old password are identical. Please choose a different new password."
 msgstr ""
 
 # Record form: Change password
-#: zzform/action.inc.php:2752
+#: zzform/action.inc.php:2769
 msgid "Your current password is different from what you entered. Please try again."
 msgstr ""
 
 # Record form: Change password
-#: zzform/action.inc.php:2765
+#: zzform/action.inc.php:2782
 msgid "Your new password could not be saved. Please try a different one."
 msgstr ""
 
 # Record form: Validation, displayed above form
-#: zzform/action.inc.php:2826
+#: zzform/action.inc.php:2843
 #: zzform/database.inc.php:549
 msgid "Duplicate entry in this table. Please check whether the record you were about to enter already exists or you’ll have to change the values you entered."
 msgstr ""
 
 # Record form: Validation of Database Integrity, displayed above form
-#: zzform/action.inc.php:2874
+#: zzform/action.inc.php:2891
 msgid "No records in relation table `%s`. Please fill in records."
 msgstr ""
 
