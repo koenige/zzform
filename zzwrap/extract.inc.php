@@ -165,10 +165,11 @@ function zz_extract_implicit_titles($content, $relative_path, $pot, &$entries) {
 /**
  * Extract values of a translatable $zz key, nested keys included
  *
- * key notation as in zz.cfg: title, list[batch_function][][title]
+ * key notation as in zz.cfg: title, list[batch_function][][title], details[n][title]
  * an empty part [] stands for a list element: its index may be empty,
  * a number, a string or a variable; if the element is assigned as an array
  * literal, the value of the remaining key inside the literal is extracted
+ * a part n stands for a numeric index or a variable, as in $zz['details'][1]
  *
  * @param string $content file contents with Unix line endings
  * @param string $relative_path path relative to package folder
@@ -228,8 +229,13 @@ function zz_extract_zz_key_parts($key) {
  */
 function zz_extract_zz_key_regex($parts) {
 	$regex = '';
-	foreach ($parts as $part)
+	foreach ($parts as $part) {
+		if ($part === 'n') {
+			$regex .= '\[(\d+|\$\w+)\]';
+			continue;
+		}
 		$regex .= '\[\''.preg_quote($part, '/').'\'\]';
+	}
 	return $regex;
 }
 
