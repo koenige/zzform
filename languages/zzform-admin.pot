@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-16 12:28+0000\n"
+"POT-Creation-Date: 2026-12-21 14:56+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -205,50 +205,54 @@ msgid "URL to redirect to after operation"
 msgstr ""
 
 #: configuration/ops.cfg:195
+msgid "Flag to call zzform() again after successful action in HTML fragment mode"
+msgstr ""
+
+#: configuration/ops.cfg:200
 msgid "Result of database operation"
 msgstr ""
 
-#: configuration/ops.cfg:202
+#: configuration/ops.cfg:207
 msgid "Array of operation return values"
 msgstr ""
 
-#: configuration/ops.cfg:206
+#: configuration/ops.cfg:211
 msgid "Flag indicating review via login session"
 msgstr ""
 
-#: configuration/ops.cfg:210
+#: configuration/ops.cfg:215
 msgid "Selected values for display"
 msgstr ""
 
-#: configuration/ops.cfg:213
+#: configuration/ops.cfg:218
 msgid "HTTP status code"
 msgstr ""
 
-#: configuration/ops.cfg:217
+#: configuration/ops.cfg:222
 msgid "Text content for output"
 msgstr ""
 
-#: configuration/ops.cfg:220
+#: configuration/ops.cfg:225
 msgid "Array of thumbnail field identifiers"
 msgstr ""
 
-#: configuration/ops.cfg:224
+#: configuration/ops.cfg:229
 msgid "Array of thumbnail IDs"
 msgstr ""
 
-#: configuration/ops.cfg:228
+#: configuration/ops.cfg:233
 msgid "Page title"
 msgstr ""
 
-#: configuration/ops.cfg:231
+#: configuration/ops.cfg:236
 msgid "HTML output for Upndown markdown editor"
 msgstr ""
 
-#: configuration/ops.cfg:234
+#: configuration/ops.cfg:239
 msgid "Current URL"
 msgstr ""
 
-#: configuration/ops.cfg:237
+#: configuration/ops.cfg:242
 msgid "Array of validated field values"
 msgstr ""
 
@@ -3785,19 +3789,19 @@ msgstr ""
 msgid "%s(): calculation did not work. [%s]"
 msgstr ""
 
-#: zzform/zzform.php:89
+#: zzform/zzform.php:90
 msgid "There is no table definition available ('fields'). Please check."
 msgstr ""
 
 # Checks
-#: zzform/zzform.php:327
+#: zzform/zzform.php:330
 msgid "Merging of record is not allowed."
 msgstr ""
 
-#: zzform/zzform.php:615
+#: zzform/zzform.php:665
 msgid "Hash of script and ID differs from secret key (hash %s, secret %s)."
 msgstr ""
 
-#: zzform/zzform.php:735
+#: zzform/zzform.php:789
 msgid "zzform has been called as a function more than once. You might want to check if this is correct."
 msgstr ""

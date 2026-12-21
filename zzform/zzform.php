@@ -28,6 +28,7 @@
  */
 function zzform($zz) {
 	global $zz_conf;
+	$definition = $zz;
 	
 // diversion?
 	if (!empty($_GET['request'])) return zzform_exit(zzform_request());
@@ -231,6 +232,7 @@ function zzform($zz) {
 
 	if ($zz_conf['int']['record']) {
 		$ops = zzform_record($zz, $ops, $zz_conditions);
+		if (!empty($ops['repeat'])) return zzform_repeat($definition, $ops);
 		if ($ops['exit']) return zzform_exit($ops);
 	}
 
@@ -307,6 +309,7 @@ function zzform_record($zz, $ops, $zz_conditions) {
 	if (zz_modules('conditions')) {
 		$zz_conditions = zz_conditions_record_check($zz, $ops['mode'], $zz_conditions);
 		$zz = zz_conditions_record($zz, $zz_conditions);
+		$ops['footer'] = $zz['footer'];
 	}
 	// sets some $zz-definitions for records depending on existing definition for
 	// translations, subtabes, uploads, write_once-fields
@@ -396,8 +399,8 @@ function zzform_record($zz, $ops, $zz_conditions) {
 					wrap_redirect_change($ops['redirect_url']);
 				if (parse_url($ops['redirect_url'], PHP_URL_PATH) !== parse_url(wrap_setting('request_uri'), PHP_URL_PATH))
 					wrap_redirect_change($ops['redirect_url']);
-				$zz['record']['action'] = false;
-				$ops['mode'] = 'show';
+				$ops['repeat'] = true;
+				return $ops;
 			}
 			// @todo re-evalutate some conditions at this stage
 			// since records have changed
@@ -462,6 +465,53 @@ function zzform_record($zz, $ops, $zz_conditions) {
 	// display updated, added or editable Record
 	require_once __DIR__.'/record.inc.php';
 	$ops['output'] .= zz_record($ops, $zz['record'], $zz_tab, $zz_conditions);	
+	return $ops;
+}
+
+/**
+ * show record after successful action in HTML fragment mode
+ *
+ * instead of a redirect, zzform() is called a second time with the state
+ * of the redirect URL, i. e. without POST data and with the new query string
+ * @param array $zz definition as passed to zzform()
+ * @param array $ops
+ * @return array $ops
+ */
+function zzform_repeat($zz, $ops) {
+	zzform_setting($ops['old_settings']);
+	if ($referer = wrap_static('zzform_page', 'referer'))
+		$zz['page']['referer'] = $referer;
+
+	$saved = [
+		'get' => $_GET,
+		'post' => $_POST,
+		'files' => $_FILES,
+		'query' => wrap_url('query'),
+		'request_uri' => wrap_setting('request_uri')
+	];
+	$query = parse_url($ops['redirect_url'], PHP_URL_QUERY) ?? '';
+	parse_str($query, $_GET);
+	$_POST = [];
+	$_FILES = [];
+	wrap_url('query', $query);
+	wrap_setting('request_uri', parse_url($saved['request_uri'], PHP_URL_PATH).($query ? '?'.$query : ''));
+
+	zz_initialize('repeat');
+	$redirect_url = $ops['redirect_url'];
+	$ops = zzform($zz);
+
+	$_GET = $saved['get'];
+	$_POST = $saved['post'];
+	$_FILES = $saved['files'];
+	wrap_url('query', $saved['query']);
+	wrap_setting('request_uri', $saved['request_uri']);
+
+	$ops['html_fragment'] = true;
+	$ops['redirect_url'] = $redirect_url;
+	wrap_static('zzform_page', 'template', 'empty');
+	wrap_static('zzform_page', 'url', $redirect_url);
+	wrap_setting('send_as_json', true);
+	$ops['page'] = wrap_static('zzform_page');
 	return $ops;
 }
 
@@ -655,6 +705,7 @@ function zzform_redirect_invalid_request() {
  *		default: false; 
  *		'overwrite': overwrites $zz_conf array with saved copy from nested call
  *		'old_conf': restores $zz_saved['old_conf'] back to $zz_conf
+ *		'repeat': zzform() is called again for the same request, see zzform_repeat()
  * @param array $old_conf (optional)
  * @global array $zz_conf
  */
@@ -671,6 +722,9 @@ function zz_initialize($mode = false, $old_conf = []) {
 	case 'form':
 		$zzform_calls++;
 		break;
+	case 'repeat':
+		$zzform_calls--;
+		return true;
 	case 'old_conf':
 		if ($zzform_calls > 1) {
 			// in case zzform was called from within zzform, get the old conf back
