@@ -2,7 +2,7 @@
 
 /**
  * zzform
- * extract functions for zzwrap: scan table/form definitions
+ * extract functions for zzwrap: scan table/form/field definitions
  *
  * Part of »Zugzwang Project«
  * https://www.zugzwang.org/modules/zzform
@@ -21,17 +21,18 @@
 function zz_extract_register() {
 	return [
 		[
-			'match' => ['zzbrick_tables/*.php', 'zzbrick_forms/*.php', 'zzform_subs/*.php'],
+			'match' => ['zzbrick_tables/*.php', 'zzbrick_forms/*.php', 'zzform_subs/*.php', 'zzform_field/*.php'],
 			'scan' => 'zz_extract_table_fields',
 		],
 	];
 }
 
 /**
- * Scan a table/form definition file for translatable $zz values
+ * Scan a table/form/field definition file for translatable $zz values
  *
  * Extracts string literals assigned to keys marked translate = 1 in
- * zz-fields.cfg ($zz['fields'][n][key]) and zz.cfg ($zz[key]).
+ * zz-fields.cfg ($zz['fields'][n][key], or $field[key] in zzform_field
+ * scripts) and zz.cfg ($zz[key]).
  * Skips assignments whose value is a function call, variable, or boolean.
  * A variable with a null-coalescing string fallback ($var ?? 'literal')
  * contributes that literal.
@@ -52,6 +53,7 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	// $zz['fields'][n]['fields'][sub]['key'] = 'value';
 	// $zz['fields'][n]['key'][] = 'value';
 	// $zz['fields'][n]['key']['subkey'] = 'value';
+	// $field['key'] = 'value';  shortcut for $zz['fields'][$no] in zzform_field scripts
 	foreach ($field_keys as $key) {
 		if ($key === 'enum') {
 			$pattern = '/'.zz_extract_fields_prefix().'\[\'enum\'\]'
@@ -643,10 +645,13 @@ function zz_extract_cfg_translate_keys($content) {
  *
  * Matches numeric indices (table definitions) and loop variables such as $no
  * (form scripts). Optional ['fields'][n] covers subtable field assignments.
- * Capture group 1: field index (digits or variable name including $).
+ * Also matches $field, the shortcut for $zz['fields'][$no] in zzform_field
+ * scripts.
+ * Capture group 1: field index (digits or variable name including $). Empty
+ * when the assignment uses $field.
  *
  * @return string
  */
 function zz_extract_fields_prefix() {
-	return '\$zz\[\'fields\'\]\[(\d+|\$\w+)\](?:\[\'fields\'\]\[\d+\])?';
+	return '(?:\$zz\[\'fields\'\]\[(\d+|\$\w+)\](?:\[\'fields\'\]\[\d+\])?|\$field)';
 }
