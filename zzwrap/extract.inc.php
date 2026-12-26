@@ -33,6 +33,8 @@ function zz_extract_register() {
  * Extracts string literals assigned to keys marked translate = 1 in
  * zz-fields.cfg ($zz['fields'][n][key], or $field[key] in zzform_field
  * scripts) and zz.cfg ($zz[key]).
+ * In zzform_subs, the whole $zz array becomes the parent field, so
+ * top-level $zz[key] is extracted for the same translatable field keys.
  * Skips assignments whose value is a function call, variable, or boolean.
  * A variable with a null-coalescing string fallback ($var ?? 'literal')
  * contributes that literal.
@@ -88,6 +90,12 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	// $zz['key'][]['subkey'] = 'value'; $zz['key'][] = ['subkey' => 'value'];
 	foreach ($zz_keys as $key)
 		zz_extract_zz_key($content, $relative_path, $pot, $key, $entries);
+
+	// zzform_subs: $zz[key] lands in $zz['fields'][$no][key]
+	if (str_starts_with($relative_path, 'zzform_subs/')) {
+		foreach ($field_keys as $key)
+			zz_extract_zz_key($content, $relative_path, $pot, $key, $entries);
+	}
 
 	// implicit titles: field_name without explicit title
 	zz_extract_implicit_titles($content, $relative_path, $pot, $entries);
