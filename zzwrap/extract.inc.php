@@ -35,6 +35,8 @@ function zz_extract_register() {
  * scripts) and zz.cfg ($zz[key]).
  * In zzform_subs, the whole $zz array becomes the parent field, so
  * top-level $zz[key] is extracted for the same translatable field keys.
+ * if/unless blocks merge into the parent $zz or field, so the same keys
+ * are extracted under $zz['if'][n] and $zz['unless'][n] as well.
  * Skips assignments whose value is a function call, variable, or boolean.
  * A variable with a null-coalescing string fallback ($var ?? 'literal')
  * contributes that literal.
@@ -57,12 +59,14 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	// $zz['fields'][n]['key']['subkey'] = 'value';
 	// $zz['fielddefs'][$i][n]['key'] = 'value';  per-record field overrides
 	// $field['key'] = 'value';  shortcut for $zz['fields'][$no] in zzform_field scripts
+	// same keys under ['if'][n] / ['unless'][n]
+	$condition = zz_extract_condition_suffix();
 	foreach ($field_keys as $key) {
 		if ($key === 'enum') {
-			$pattern = '/'.zz_extract_fields_prefix().'\[\'enum\'\]'
+			$pattern = '/'.zz_extract_fields_prefix().$condition.'\[\'enum\'\]'
 				. '(\[\]|\[\'[^\']*\'\]|\["[^"]*"\])?\s*=\s*/';
 		} else {
-			$pattern = '/'.zz_extract_fields_prefix().'\[\''
+			$pattern = '/'.zz_extract_fields_prefix().$condition.'\[\''
 				. preg_quote($key, '/')
 				. '\'\](\[\]|\[\'[^\']*\'\]|\["[^"]*"\])?\s*=\s*/';
 		}
@@ -88,6 +92,7 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	// $zz['key'] = 'value';
 	// $zz['key']['subkey'] = 'value';
 	// $zz['key'][]['subkey'] = 'value'; $zz['key'][] = ['subkey' => 'value'];
+	// same keys under $zz['if'][n] / $zz['unless'][n]
 	foreach ($zz_keys as $key)
 		zz_extract_zz_key($content, $relative_path, $pot, $key, $entries);
 
@@ -181,6 +186,7 @@ function zz_extract_implicit_titles($content, $relative_path, $pot, &$entries) {
  * a number, a string or a variable; if the element is assigned as an array
  * literal, the value of the remaining key inside the literal is extracted
  * a part n stands for a numeric index or a variable, as in $zz['details'][1]
+ * the same keys are also matched under $zz['if'][n] and $zz['unless'][n]
  *
  * @param string $content file contents with Unix line endings
  * @param string $relative_path path relative to package folder
@@ -192,8 +198,9 @@ function zz_extract_implicit_titles($content, $relative_path, $pot, &$entries) {
 function zz_extract_zz_key($content, $relative_path, $pot, $key, &$entries) {
 	$parts = zz_extract_zz_key_parts($key);
 	$list_index = array_search('', $parts, true);
+	$zz_prefix = '\$zz'.zz_extract_condition_suffix();
 	if ($list_index === false) {
-		$pattern = '/\$zz'.zz_extract_zz_key_regex($parts).'\s*=\s*/';
+		$pattern = '/'.$zz_prefix.zz_extract_zz_key_regex($parts).'\s*=\s*/';
 		zz_extract_zz_key_assignments($content, $relative_path, $pot, $key, $pattern, $entries);
 		return;
 	}
@@ -203,12 +210,12 @@ function zz_extract_zz_key($content, $relative_path, $pot, $key, &$entries) {
 	$element = '\[(?:\d*|\'[^\']*\'|"[^"]*"|\$\w+)\]';
 
 	// $zz['key'][n]['subkey'] = 'value';
-	$pattern = '/\$zz'.$prefix.$element.zz_extract_zz_key_regex($subkeys).'\s*=\s*/';
+	$pattern = '/'.$zz_prefix.$prefix.$element.zz_extract_zz_key_regex($subkeys).'\s*=\s*/';
 	zz_extract_zz_key_assignments($content, $relative_path, $pot, $key, $pattern, $entries);
 
 	// $zz['key'][] = ['subkey' => 'value'];
 	if (count($subkeys) !== 1) return;
-	$pattern = '/\$zz'.$prefix.$element.'\s*=\s*(?=\[)/';
+	$pattern = '/'.$zz_prefix.$prefix.$element.'\s*=\s*(?=\[)/';
 	if (!preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) return;
 	foreach ($matches[0] as $match) {
 		$value_offset = $match[1] + strlen($match[0]);
@@ -248,6 +255,20 @@ function zz_extract_zz_key_regex($parts) {
 		$regex .= '\[\''.preg_quote($part, '/').'\'\]';
 	}
 	return $regex;
+}
+
+/**
+ * Optional regex for if/unless keys before a translatable key
+ *
+ * Conditions merge into the parent $zz or field, so
+ * $zz['if'][2]['details'][1]['title'] and $zz['fields'][7]['if'][71]['title']
+ * are translatable the same way as the unconditioned keys.
+ * Condition indices may be numbers, variables, or quoted names such as 'add'.
+ *
+ * @return string
+ */
+function zz_extract_condition_suffix() {
+	return '(?:\[\'(?:if|unless)\'\]\[(?:\d+|\$\w+|\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*")\])?';
 }
 
 /**
