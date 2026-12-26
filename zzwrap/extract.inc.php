@@ -53,6 +53,7 @@ function zz_extract_table_fields($content, $relative_path, &$entries) {
 	// $zz['fields'][n]['fields'][sub]['key'] = 'value';
 	// $zz['fields'][n]['key'][] = 'value';
 	// $zz['fields'][n]['key']['subkey'] = 'value';
+	// $zz['fielddefs'][$i][n]['key'] = 'value';  per-record field overrides
 	// $field['key'] = 'value';  shortcut for $zz['fields'][$no] in zzform_field scripts
 	foreach ($field_keys as $key) {
 		if ($key === 'enum') {
@@ -645,13 +646,14 @@ function zz_extract_cfg_translate_keys($content) {
  *
  * Matches numeric indices (table definitions) and loop variables such as $no
  * (form scripts). Optional ['fields'][n] covers subtable field assignments.
- * Also matches $field, the shortcut for $zz['fields'][$no] in zzform_field
- * scripts.
+ * Also matches $zz['fielddefs'][$i][n] per-record field overrides, and $field,
+ * the shortcut for $zz['fields'][$no] in zzform_field scripts.
  * Capture group 1: field index (digits or variable name including $). Empty
- * when the assignment uses $field.
+ * when the assignment uses $field. Branch reset keeps that group number for
+ * both fields and fielddefs.
  *
  * @return string
  */
 function zz_extract_fields_prefix() {
-	return '(?:\$zz\[\'fields\'\]\[(\d+|\$\w+)\](?:\[\'fields\'\]\[\d+\])?|\$field)';
+	return '(?|\$zz\[\'fields\'\]\[(\d+|\$\w+)\](?:\[\'fields\'\]\[\d+\])?|\$zz\[\'fielddefs\'\]\[(?:\d+|\$\w+)\]\[(\d+|\$\w+)\]|\$field)';
 }
