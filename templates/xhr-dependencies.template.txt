@@ -1,5 +1,5 @@
 # zzform
-# Template for querying dependecies via XHR, using vxJS library
+# Template for querying dependecies via XHR
 #
 # Part of »Zugzwang Project«
 # https://www.zugzwang.org/modules/zzform
@@ -13,39 +13,47 @@
 # field_id, field_ids { field_id, value }, field_no }, source_field_ids {
 # field_id, field_no }, unrestricted, command, rec }
 #
-%%% script vxjs/src/core.js %%%
-%%% script vxjs/src/xhr.js %%%
-
+# After a form was submitted, zzform-foot.js runs this script via a data: URL,
+# which removes line breaks: do not use line comments, hash or percent signs in
+# it and end all statements with a semicolon.
+#
 <script>
 %%% loop start %%%
-	vxJS.event.addListener(document.getElementById('%%% item field_id %%%'), 'blur', function() {
+	document.getElementById('%%% item field_id %%%').addEventListener('blur', function() {
 		if (!this.value) return;
-		var xhr = vxJS.xhr({
-			command: '%%% item command %%%',
-			uri: '%%% item url_self %%%field_no=%%% item field_no%%%%%% item subtable_no "&subtable_no=%s" %%%%%% item rec "&rec=%s" %%%'
-		}, {
-	    	text: {%%% item field_no %%%: this.value%%% loop source_field_ids %%%, %%% item field_no %%%: document.getElementById('%%% item field_id %%%').value%%% loop end %%%}
-		}, null, {complete: function() {
-			if (this.response) {
+		var body = new URLSearchParams();
+		body.append('httpRequest', '%%% item command %%%');
+		body.append('text[%%% item field_no %%%]', this.value);
+		%%% loop source_field_ids %%%
+		body.append('text[%%% item field_no %%%]', document.getElementById('%%% item field_id %%%').value);
+		%%% loop end %%%
+		fetch('%%% item url_self %%%field_no=%%% item field_no%%%%%% item subtable_no "&subtable_no=%s" %%%%%% item rec "&rec=%s" %%%', {
+			method: 'POST',
+			body: body
+		}).then(function(response) {
+			if (!response.ok) return null;
+			return response.json();
+		}).then(function(data) {
+			if (!data) return;
 			%%% loop destination_field_ids %%%
-				if (this.response.%%% item field_id %%%) {
+				if (data.%%% item field_id %%%) {
 				%%% if field_ids %%%
 				%%% loop field_ids %%%
-					if (this.response.%%% item field_id %%% == "%%% item value %%%") {
+					if (data.%%% item field_id %%% == "%%% item value %%%") {
 						document.getElementById('%%% item sub_field_id %%%').checked = true;
 					}
 				%%% loop end %%%
 				%%% else %%%
 					var thisField = document.getElementById('%%% item field_id %%%');
 					if (thisField.tagName !== 'SELECT') {
-					   document.getElementById('%%% item field_id %%%').value = this.response.%%% item field_id %%%;
+					   thisField.value = data.%%% item field_id %%%;
 					}
 				%%% endif %%%
 				}
 			%%% loop end %%%
-			}
-		}});
-		xhr.submit();
+		}).catch(function(error) {
+			console.error('zzform dependencies:', error);
+		});
 	});
 %%% loop end %%%
 </script>
