@@ -608,12 +608,6 @@ body #zzform .separator hr
 					font-weight: bold; }
 
 %%% endif %%%
-/* vxJS */
-.vxJS_xhrThrobber	{ width: 21px; height: 21px; z-index: 100; }
-.vxJS_xhrThrobber.active
-					{ background: url(%%% setting layout_path %%%/zzform/xhr_activity.gif) no-repeat 50% 50%; }
-
-
 
 /* drag and drop */
 #zzform [draggable], #zzform [draggable] a
