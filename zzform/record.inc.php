@@ -203,12 +203,10 @@ function zz_record($ops, $record, $zz_tab, $zz_conditions) {
 		$record['footer'] =	'';
 	}
 
-	if (wrap_setting('zzform_xhr_vxjs')) {
-		if ($data = wrap_static('zzform_output', 'xhr_selects'))
-			$record['js_xhr_selects'] = wrap_template('xhr-selects', $data);
-		if ($data = wrap_static('zzform_output', 'xhr_dependencies'))
-			$record['js_xhr_dependencies'] = wrap_template('xhr-dependencies', $data);
-	}
+	if ($data = wrap_static('zzform_output', 'xhr_selects'))
+		$record['js_xhr_selects'] = wrap_template('xhr-selects', $data);
+	if ($data = wrap_static('zzform_output', 'xhr_dependencies'))
+		$record['js_xhr_dependencies'] = wrap_template('xhr-dependencies', $data);
 	if ($data = wrap_static('zzform_output', 'js_field_dependencies') AND $record['form'])
 		$record['js_field_dependencies'] = wrap_template('zzform-js-field-dependencies', $data);
 	if (!empty($record['fields']['buttons']))

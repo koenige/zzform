@@ -608,39 +608,11 @@ body #zzform .separator hr
 					font-weight: bold; }
 
 %%% endif %%%
-%%% if setting zzform_xhr_vxjs %%%
 /* vxJS */
 .vxJS_xhrThrobber	{ width: 21px; height: 21px; z-index: 100; }
 .vxJS_xhrThrobber.active
 					{ background: url(%%% setting layout_path %%%/zzform/xhr_activity.gif) no-repeat 50% 50%; }
 
-/* vxJS autoSuggest */
-.vxJS_autoSuggest	{ color: #000; position: absolute; z-index: 3;
-					min-width: 10em; }
-.vxJS_autoSuggest ul
-					{ background: #FFF; border: 1px solid #808080;
-					margin: 2px 0; padding: 0; list-style-type: none;
-					font-size: 90%; }
-.vxJS_autoSuggest li
-					{ cursor: pointer; margin: 0; padding: 0.25rem 0.5rem;
-					font-size: 100%; }
-.vxJS_autoSuggest li span
-					{ padding: 0 0.5rem; }
-.vxJS_autoSuggest li span.hiLite
-					{ padding: 0; }
-
-/* vxJS list */
-ul.vxJS_list		{ margin: 0; padding: 0;  list-style-type: none; }
-.vxJS_list li		{ cursor: pointer; }
-.vxJS_list .selected
-					{ background: #000; color: #FFF; }
-.vxJS_list .current	{ background: #106cd6; color: #FFF; }
-
-.xhr_record			{ line-height: 1.3; font-size: 90%; }
-.xhr_foot			{ font-size: 80%; color: #999; margin: 0; line-height: 1.3; }
-
-.vxJS_list .hiLite	{ background: yellow; color: black; }
-%%% endif %%%
 
 
 /* drag and drop */

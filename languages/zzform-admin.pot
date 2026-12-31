@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-21 14:56+0000\n"
+"POT-Creation-Date: 2026-12-31 10:05+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -762,10 +762,6 @@ msgstr ""
 
 #: configuration/settings.cfg:608
 msgid "'maximum characters, longer words are split with zero width in list view'"
-msgstr ""
-
-#: configuration/settings.cfg:613
-msgid "Use XHR for select fields; needs vxJS library"
 msgstr ""
 
 #: configuration/sync-settings.cfg:13
@@ -3592,35 +3588,35 @@ msgstr ""
 msgid "No ID %s found (Query: %s)."
 msgstr ""
 
-#: zzform/record.inc.php:2410
+#: zzform/record.inc.php:2408
 msgid "For a subtable with a form_display = `set`, there needs to be a field with a field type `select`."
 msgstr ""
 
-#: zzform/record.inc.php:2541
+#: zzform/record.inc.php:2539
 msgid "Found a value selected that is set to non-selectable (table %s, ID %d)"
 msgstr ""
 
-#: zzform/record.inc.php:2587
+#: zzform/record.inc.php:2585
 msgid "For a subtable with form_display = `key_value`, a field with `subtable_key` = true is required."
 msgstr ""
 
-#: zzform/record.inc.php:2595
+#: zzform/record.inc.php:2593
 msgid "For a subtable with form_display = `key_value`, a field with `subtable_value` = true is required."
 msgstr ""
 
-#: zzform/record.inc.php:3283
+#: zzform/record.inc.php:3281
 msgid "Subtree with ID %s does not exist."
 msgstr ""
 
-#: zzform/record.inc.php:3422
+#: zzform/record.inc.php:3420
 msgid "`%s` is not a folder. Check `[\"set_folder\"]` definition."
 msgstr ""
 
-#: zzform/record.inc.php:3667
+#: zzform/record.inc.php:3665
 msgid "Mismatch of no. of enum aliases in field “%s”"
 msgstr ""
 
-#: zzform/record.inc.php:4077
+#: zzform/record.inc.php:4075
 msgid "Configuration error. Missing upload_image details."
 msgstr ""
 

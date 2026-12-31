@@ -12,7 +12,6 @@
 
 
 if (typeof zzformForm !== 'undefined') zzformRecordForm();
-zzformRemoveSuggestions();
 zzformSelections();
 var zzformLoadedJS = [];
 var zzformStart = true;
@@ -164,7 +163,7 @@ function zzformSetExplanationFromSelect(select) {
  *	remove existing auto suggestion divs
  */
 function zzformRemoveSuggestions() {
-	var classes = ['div.vxJS_autoSuggest'];
+	var classes = ['div.autosuggest'];
 	for (var j = 0; j < classes.length; j++) {
 		var items = document.querySelectorAll(classes[j]);
 		for (var i = 0; i < items.length; i++) {
@@ -608,6 +607,7 @@ function zzformLoadPage(event){
 			return false;
 		}
 	}
+	zzformRemoveSuggestions();
 	if (zzformSubmitButton) {
 		zzformReplacePage(page, false);
 	} else {
@@ -617,7 +617,6 @@ function zzformLoadPage(event){
 	zzformForm = document.getElementById('zzform_form');
 	if (zzformForm)
 		zzformRecordForm();
-	zzformRemoveSuggestions();
 	zz_filters('init');
 	if (zzform)
 		zzform.classList.remove('saved_state');
@@ -655,6 +654,7 @@ function zzformSavePage() {
 
 window.onpopstate = function(event){
 	if (event.state) {
+		zzformRemoveSuggestions();
 		zzformReplacePage(event.state);
 	}
 };

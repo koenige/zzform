@@ -1,26 +1,24 @@
 # zzform
-# Template for querying records via XHR, using vxJS library
+# Template for querying records via fetch autosuggest
 #
 # Part of »Zugzwang Project«
 # https://www.zugzwang.org/modules/zzform
 #
 # @author Gustaf Mossakowski <gustaf@koenige.org>
-# @copyright Copyright © 2016-2018, 2021-2022, 2025 Gustaf Mossakowski
+# @copyright Copyright © 2016-2018, 2021-2022, 2025-2026 Gustaf Mossakowski
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
-%%% script vxjs/src/core.js %%%
-%%% script vxjs/src/widget.js %%%
-%%% script vxjs/src/xhr.js %%%
-%%% script vxjs/src/widgets/autosuggest.js %%%
+%%% position head %%%
+	<link rel="stylesheet" type="text/css" href="%%% setting layout_path %%%/default/autosuggest.css">
+
+%%% position text %%%
+%%% script default/autosuggest.js %%%
 
 <script>
 %%% loop start %%%
-	vxJS.event.addDomReadyListener(function(){
-		var as%%% loopposition counter %%% = vxJS.widget.autoSuggest(document.getElementById("%%% item field_id %%%"),
-			{ command: '%%% item command %%%', uri: '%%% item url_self %%%field_no=%%% item field_no%%%%%% item subtable_no "&subtable_no=%s" %%%%%% item unrestricted "&unrestricted=1" %%%%%% setting zzform_int_id_value "&zz_id_value=%s" %%%' },
-			{ maxEntries: 30, searchMode: true }
-		);
-	});
+	defAutosuggest(document.getElementById("%%% item field_id %%%"),
+		{ command: '%%% item command %%%', uri: '%%% item url_self %%%field_no=%%% item field_no%%%%%% item subtable_no "&subtable_no=%s" %%%%%% item unrestricted "&unrestricted=1" %%%%%% setting zzform_int_id_value "&zz_id_value=%s" %%%', maxEntries: 30 }
+	);
 %%% loop end %%%
 
 if (typeof zzformStart !== 'undefined') {

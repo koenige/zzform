@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform module\n"
-"POT-Creation-Date: 2026-12-26 23:06+0000\n"
+"POT-Creation-Date: 2026-12-31 10:05+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -261,7 +261,7 @@ msgstr ""
 # Link to edit a new value for detail record via dropdown
 # Record form
 #: templates/zzform-record-field.template.txt:20
-#: zzform/record.inc.php:1912
+#: zzform/record.inc.php:1910
 msgid "Edit …"
 msgstr ""
 
@@ -293,7 +293,7 @@ msgstr ""
 # radio buttons, first entry
 # Record form: Select
 #: templates/zzform-record-radio.template.txt:27
-#: zzform/record.inc.php:3370
+#: zzform/record.inc.php:3368
 msgid "No selection"
 msgstr ""
 
@@ -322,13 +322,13 @@ msgstr ""
 
 # Record form: Select
 #: templates/zzform-record-select.template.txt:17
-#: zzform/record.inc.php:995
+#: zzform/record.inc.php:993
 msgid "No selection possible."
 msgstr ""
 
 # Record form: field output
 #: templates/zzform-record-select.template.txt:25
-#: zzform/record.inc.php:1696
+#: zzform/record.inc.php:1694
 msgid "will be added automatically"
 msgstr ""
 
@@ -751,7 +751,7 @@ msgstr ""
 
 # Error handling
 #: zzform/errorhandling.inc.php:122
-#: zzform/record.inc.php:4075
+#: zzform/record.inc.php:4073
 msgid "An error occured. We are working on the solution of this problem. Sorry for your inconvenience. Please try again later."
 msgstr ""
 
@@ -1135,105 +1135,105 @@ msgid "Show a record"
 msgstr ""
 
 # Record form: Revision
-#: zzform/record.inc.php:585
+#: zzform/record.inc.php:583
 msgid "Old value: %s"
 msgstr ""
 
 # Record form: Revision
-#: zzform/record.inc.php:586
+#: zzform/record.inc.php:584
 msgid "– empty –"
 msgstr ""
 
 # Record form: Select
-#: zzform/record.inc.php:995
+#: zzform/record.inc.php:993
 msgid "No source defined"
 msgstr ""
 
 # select/deselect checkboxes
 # Record form: Select
-#: zzform/record.inc.php:1673
+#: zzform/record.inc.php:1671
 msgid "Select all"
 msgstr ""
 
 # select/deselect checkboxes
 # Record form: Select
-#: zzform/record.inc.php:1674
+#: zzform/record.inc.php:1672
 msgid "Deselect all"
 msgstr ""
 
 # Record form: identifier, hidden etc.
-#: zzform/record.inc.php:1769
+#: zzform/record.inc.php:1767
 msgid "Record for <strong>%s</strong> does not exist. (ID: %s)"
 msgstr ""
 
 # Record form: foreign record
-#: zzform/record.inc.php:1904
+#: zzform/record.inc.php:1902
 msgid "No data available."
 msgstr ""
 
 # Record form: foreign record
-#: zzform/record.inc.php:1909
+#: zzform/record.inc.php:1907
 msgid "No entry possible. First save this record."
 msgstr ""
 
 # Record form: Change password
-#: zzform/record.inc.php:1927
+#: zzform/record.inc.php:1925
 msgid "hidden"
 msgstr ""
 
 # Record form: Date field
-#: zzform/record.inc.php:2249
+#: zzform/record.inc.php:2247
 msgid "Date"
 msgstr ""
 
 # Record form: Datetime field
-#: zzform/record.inc.php:2275
+#: zzform/record.inc.php:2273
 msgid "Date and time"
 msgstr ""
 
-#: zzform/record.inc.php:2538
+#: zzform/record.inc.php:2536
 msgid "Malformed request, ID for a set needs to be numeric"
 msgstr ""
 
 # Record form: File upload
-#: zzform/record.inc.php:4074
+#: zzform/record.inc.php:4072
 msgid "File upload is currently impossible."
 msgstr ""
 
 # no value available for display, should be abbreviated
 # Record form: field output
-#: zzform/record.inc.php:4186
+#: zzform/record.inc.php:4184
 msgid "<abbr title=\"Not available\">N/A</abbr>"
 msgstr ""
 
 # Backend: Development
-#: zzform/record.inc.php:4234
+#: zzform/record.inc.php:4232
 msgid "Script configuration error. No display field set."
 msgstr ""
 
 # Record form: field output
-#: zzform/record.inc.php:4247
+#: zzform/record.inc.php:4245
 msgid "calculated field"
 msgstr ""
 
 # Record form: identifier, hidden etc.
-#: zzform/record.inc.php:4330
+#: zzform/record.inc.php:4328
 msgid "Would be changed on update"
 msgstr ""
 
 # e. g. Add Address, Add Phone Number ...
 # Record form: Detail record
-#: zzform/record.inc.php:4406
+#: zzform/record.inc.php:4404
 msgid "Add %s"
 msgstr ""
 
 # Record form: Detail record
-#: zzform/record.inc.php:4415
+#: zzform/record.inc.php:4413
 msgid "Remove"
 msgstr ""
 
 # Record form: Detail record
-#: zzform/record.inc.php:4419
+#: zzform/record.inc.php:4417
 msgid "Remove %s"
 msgstr ""
 
