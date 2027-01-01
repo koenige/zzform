@@ -5,14 +5,11 @@
 # https://www.zugzwang.org/modules/zzform
 #
 # @author Gustaf Mossakowski <gustaf@koenige.org>
-# @copyright Copyright © 2016-2018, 2021-2022, 2025-2026 Gustaf Mossakowski
+# @copyright Copyright © 2016-2018, 2021-2022, 2025-2027 Gustaf Mossakowski
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
-%%% position head %%%
-	<link rel="stylesheet" type="text/css" href="%%% setting layout_path %%%/default/autosuggest.css">
-
-%%% position text %%%
 %%% script default/autosuggest.js %%%
+%%% extra css default/autosuggest %%%
 
 <script>
 %%% loop start %%%
